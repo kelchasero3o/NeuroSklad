@@ -1,6 +1,7 @@
 """Интеграционная проверка CLI Б1 на воспроизводимом наборе."""
 
 import json
+import math
 import tempfile
 import unittest
 from datetime import timedelta
@@ -25,6 +26,14 @@ class PlacementCliTests(unittest.TestCase):
                     (first / name).read_bytes(),
                     (second / name).read_bytes(),
                     name,
+                )
+
+            warehouse = read_json(first / "warehouse.json")
+            nodes = {node["id"]: (node["x"], node["y"]) for node in warehouse["nodes"]}
+            self.assertEqual(len(set(nodes.values())), len(nodes))
+            for edge in warehouse["edges"]:
+                self.assertGreaterEqual(
+                    edge["length_m"], math.dist(nodes[edge["u"]], nodes[edge["v"]]),
                 )
 
     def test_outputs_match_shared_contract_and_save_model(self):

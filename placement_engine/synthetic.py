@@ -31,7 +31,8 @@ def generate_dataset(
     rng = random.Random(seed)
     output.mkdir(parents=True, exist_ok=True)
 
-    nodes = [{"id": "R", "x": -6, "y": 0}, {"id": "D", "x": 40, "y": 45}]
+    # Выдача находится в шести метрах над N40 и не совпадает с узлом сетки.
+    nodes = [{"id": "R", "x": -6, "y": 0}, {"id": "D", "x": 24, "y": 51}]
     node_grid = []
     for aisle in range(6):
         row_nodes = []

@@ -100,6 +100,7 @@ class WarehouseWindow(QMainWindow):
         self.run_button.clicked.connect(self.choose_run)
         self.external_button.clicked.connect(self.start_external)
         self.evaluate_button.clicked.connect(self.start_evaluation)
+        self.period.dateChanged.connect(self.load_forecasts)
         self.route_choice.currentIndexChanged.connect(self.draw_warehouse)
         self.setStyleSheet("""
             QMainWindow, QWidget { background: #f5f7fb; color: #17243b; font-size: 13px; }
@@ -150,7 +151,7 @@ class WarehouseWindow(QMainWindow):
         comparison_page = QWidget()
         comparison_layout = QVBoxLayout(comparison_page)
         self.results_table = table(["Неделя", "Стратегия", "Приёмка, с", "Отбор, с",
-                                    "Всего, с", "Путь, м", "MAE", "Эффект, %", "Расчёт, мс"])
+                                    "Всего, с", "Путь, м", "MAE", "Эффект, %", "Оценка, мс"])
         comparison_layout.addWidget(self.results_table)
         self.comparison_chart = FigureCanvasQTAgg(Figure(figsize=(8, 4)))
         comparison_layout.addWidget(self.comparison_chart)
@@ -201,9 +202,9 @@ class WarehouseWindow(QMainWindow):
         fig = self.forecast_chart.figure
         fig.clear()
         ax = fig.add_subplot(111)
-        if rows:
-            latest = rows[-1][0]
-            values = {(r[1], r[2]): r[4] for r in rows if r[0] == latest}
+        selected = self.period.date().toString("yyyy-MM-dd")
+        if any(row[0] == selected for row in rows):
+            values = {(r[1], r[2]): r[4] for r in rows if r[0] == selected}
             skus = sorted({sku for _, sku in values})
             positions = range(len(skus))
             ax.bar([i - .2 for i in positions], [values.get(("B", sku), 0) for sku in skus],
@@ -211,8 +212,10 @@ class WarehouseWindow(QMainWindow):
             ax.bar([i + .2 for i in positions], [values.get(("C", sku), 0) for sku in skus],
                    width=.4, label="C", color="#21a482")
             ax.set_xticks(list(positions), skus, rotation=45, ha="right")
-            ax.set_title(f"Прогноз отборов на неделю {latest}")
+            ax.set_title(f"Прогноз отборов на неделю {selected}")
             ax.legend()
+        else:
+            ax.set_title(f"Для недели {selected} прогноз ещё не рассчитан")
         ax.set_ylabel("Ожидаемое число заказов")
         fig.tight_layout()
         self.forecast_chart.draw()
@@ -238,8 +241,9 @@ class WarehouseWindow(QMainWindow):
             cells.setdefault(cell["node_id"], []).append(cell["id"])
         for node, (x, y) in nodes.items():
             ax.scatter(x, y, s=230, color="#2064d6", edgecolor="white", linewidth=2, zorder=3)
-            label = node + (" / " + ", ".join(cells[node]) if node in cells else "")
-            ax.annotate(label, (x, y), xytext=(7, 9), textcoords="offset points", fontsize=10)
+            label = node + ("\n" + ", ".join(cells[node]) if node in cells else "")
+            ax.annotate(label, (x, y), xytext=(0, 8), textcoords="offset points",
+                        ha="center", va="bottom", fontsize=8, linespacing=.9)
         ax.set_aspect("equal", adjustable="datalim")
         ax.grid(alpha=.15)
         ax.set_xlabel("x, м")
