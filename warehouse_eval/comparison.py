@@ -7,13 +7,13 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from time import perf_counter
 
-from .graph import RouteError, WarehouseGraph
-from .operations import evaluate_operations
+from .graph import RouteError, WarehouseGraph, ports, nearest_seconds
+from .operations import evaluate_operations, inventory, schedule
 
 
 FIELDS = (
     "strategy", "period", "receiving_s", "picking_s", "travel_m",
-    "total_s", "runtime_ms", "MAE", "improvement_percent",
+    "horizontal_s", "up_s", "down_s", "handling_s", "trips", "total_s", "runtime_ms", "MAE", "improvement_percent",
 )
 
 
@@ -69,6 +69,29 @@ def evaluate(data_dir: Path, run_dir: Path) -> dict:
     initial = read_json(data_dir / "placement.json")
     graph = WarehouseGraph(warehouse)
 
+    extras = {}
+    if "equipment" in warehouse:
+        from placement_engine.validation import validate_warehouse, validate_products, validate_orders, placement_pair_is_feasible
+        from placement_engine.assignment import alternatives
+        from .graph import single_trip, capacity
+        validate_warehouse(warehouse)
+        validate_orders(history,validate_products(products))
+        p = products["products"][0]
+        if any("initial_stock" not in item for item in products["products"]):
+            raise RouteError("Для пространственного склада укажите initial_stock каждого SKU")
+        access = {}
+        for c in warehouse["cells"]:
+            if placement_pair_is_feasible(p,c) and capacity(warehouse,p):
+                try:
+                    d = nearest_seconds(graph,ports(warehouse),c["node_id"])*graph.speed
+                    nearest_seconds(graph,ports(warehouse,True),c["node_id"])
+                except RouteError:
+                    continue
+                access[c["id"]] = single_trip(warehouse,p,c,d/graph.speed,1,"pick_s")
+        if not access:
+            raise RouteError("Нет доступных ячеек")
+        extras = dict(stock={}, schedules={}, placements={}, access=dict(sku=p["sku"],qty=1,
+                      min_s=min(access.values()),max_s=max(access.values()),seconds=access))
     weeks = sorted(path for path in run_dir.iterdir() if path.is_dir()) if run_dir.is_dir() else []
     if not weeks:
         raise RouteError(f"В {run_dir} нет недель с каталогами B и C")
@@ -83,11 +106,17 @@ def evaluate(data_dir: Path, run_dir: Path) -> dict:
             raise RouteError(f"Имя недели должно быть датой YYYY-MM-DD: {week.name}")
         actual = week_events(history, start)
         per_week = []
-        for strategy in ("A", "B", "C"):
+        variants = {"A":initial}
+        if extras:
+            extras["stock"][week.name] = inventory(products,history,start,start+timedelta(days=7))
+            variants.update(alternatives(warehouse,products,history,read_json(week/"B"/"forecast.json"),start,graph.matrix()))
+            extras["placements"][week.name] = variants
+            extras["schedules"][week.name] = {}
+        for strategy in (*variants, "B", "C"):
             began = perf_counter()
-            placement = initial if strategy == "A" else read_json(week / strategy / "placement.json")
+            placement = variants[strategy] if strategy in variants else read_json(week / strategy / "placement.json")
             outcome = evaluate_operations(warehouse, products, actual, placement, graph)
-            mae = None if strategy == "A" else forecast_mae(
+            mae = None if strategy in variants else forecast_mae(
                 read_json(week / strategy / "forecast.json"), products, actual["orders"], start,
             )
             runtime_ms = (perf_counter() - began) * 1000
@@ -97,6 +126,10 @@ def evaluate(data_dir: Path, run_dir: Path) -> dict:
                 "travel_m": outcome["travel_m"], "total_s": outcome["total_s"],
                 "runtime_ms": runtime_ms, "MAE": mae, "improvement_percent": None,
             }
+            row.update({key:outcome[key] for key in FIELDS if key in outcome})
+            if extras:
+                extras["schedules"][week.name][strategy] = {
+                    mode:schedule(outcome["jobs"],mode) for mode in ("single","separate","shared")}
             per_week.append(row)
             routes.extend({"strategy": strategy, "period": week.name, **r} for r in outcome["routes"])
 
@@ -114,10 +147,10 @@ def evaluate(data_dir: Path, run_dir: Path) -> dict:
         for row in per_week:
             row["improvement_percent"] = (base - row["total_s"]) / base * 100 if base else None
         rows.extend(per_week)
-    return {"results": rows, "routes": routes, "route_comparison": route_comparison}
+    return {**extras, "results": rows, "routes": routes, "route_comparison": route_comparison}
 
 
-def export(result: dict, run_dir: Path) -> None:
+def export(result: dict, run_dir: Path, data_dir: Path | None = None) -> None:
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     with (run_dir / "summary.csv").open("w", encoding="utf-8", newline="") as output:
@@ -127,3 +160,7 @@ def export(result: dict, run_dir: Path) -> None:
             writer.writerow({key: "" if row[key] is None else row[key] for key in FIELDS})
     from .plots import save_plots
     save_plots(result["results"], run_dir)
+
+    if data_dir is not None and "access" in result:
+        from .analysis import save_analysis
+        save_analysis(data_dir,run_dir)

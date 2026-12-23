@@ -7,8 +7,8 @@
     },
     {
       "id": "D",
-      "x": 40,
-      "y": 45
+      "x": 24,
+      "y": 51
     },
     {
       "id": "N01",
@@ -309,6 +309,16 @@
       "id": "N60",
       "x": 40,
       "y": 45
+    },
+    {
+      "id": "R2",
+      "x": 42,
+      "y": 0
+    },
+    {
+      "id": "D2",
+      "x": 0,
+      "y": 51
     }
   ],
   "edges": [
@@ -841,6 +851,16 @@
       "u": "D",
       "v": "N40",
       "length_m": 6
+    },
+    {
+      "u": "R2",
+      "v": "N51",
+      "length_m": 2
+    },
+    {
+      "u": "D2",
+      "v": "N10",
+      "length_m": 6
     }
   ],
   "cells": [
@@ -853,7 +873,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.0
+      "access_factor": 1.0,
+      "level": 1,
+      "x": 2,
+      "y": 0,
+      "z": 0
     },
     {
       "id": "C002",
@@ -864,7 +888,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.12
+      "access_factor": 1.12,
+      "level": 1,
+      "x": 2,
+      "y": 5,
+      "z": 0
     },
     {
       "id": "C003",
@@ -875,7 +903,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.24
+      "access_factor": 1.24,
+      "level": 1,
+      "x": 2,
+      "y": 10,
+      "z": 0
     },
     {
       "id": "C004",
@@ -886,7 +918,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.36
+      "access_factor": 1.36,
+      "level": 1,
+      "x": 2,
+      "y": 15,
+      "z": 0
     },
     {
       "id": "C005",
@@ -897,7 +933,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.48
+      "access_factor": 1.48,
+      "level": 1,
+      "x": 2,
+      "y": 20,
+      "z": 0
     },
     {
       "id": "C006",
@@ -908,7 +948,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.0
+      "access_factor": 1.0,
+      "level": 1,
+      "x": 2,
+      "y": 25,
+      "z": 0
     },
     {
       "id": "C007",
@@ -919,7 +963,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.12
+      "access_factor": 1.12,
+      "level": 1,
+      "x": 2,
+      "y": 30,
+      "z": 0
     },
     {
       "id": "C008",
@@ -930,7 +978,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.24
+      "access_factor": 1.24,
+      "level": 1,
+      "x": 2,
+      "y": 35,
+      "z": 0
     },
     {
       "id": "C009",
@@ -941,7 +993,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.36
+      "access_factor": 1.36,
+      "level": 1,
+      "x": 2,
+      "y": 40,
+      "z": 0
     },
     {
       "id": "C010",
@@ -952,7 +1008,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.48
+      "access_factor": 1.48,
+      "level": 1,
+      "x": 2,
+      "y": 45,
+      "z": 0
     },
     {
       "id": "C011",
@@ -963,7 +1023,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.0
+      "access_factor": 1.0,
+      "level": 1,
+      "x": 10,
+      "y": 0,
+      "z": 0
     },
     {
       "id": "C012",
@@ -974,7 +1038,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.12
+      "access_factor": 1.12,
+      "level": 1,
+      "x": 10,
+      "y": 5,
+      "z": 0
     },
     {
       "id": "C013",
@@ -985,7 +1053,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.24
+      "access_factor": 1.24,
+      "level": 1,
+      "x": 10,
+      "y": 10,
+      "z": 0
     },
     {
       "id": "C014",
@@ -996,7 +1068,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.36
+      "access_factor": 1.36,
+      "level": 1,
+      "x": 10,
+      "y": 15,
+      "z": 0
     },
     {
       "id": "C015",
@@ -1007,7 +1083,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.48
+      "access_factor": 1.48,
+      "level": 1,
+      "x": 10,
+      "y": 20,
+      "z": 0
     },
     {
       "id": "C016",
@@ -1018,7 +1098,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.0
+      "access_factor": 1.0,
+      "level": 1,
+      "x": 10,
+      "y": 25,
+      "z": 0
     },
     {
       "id": "C017",
@@ -1029,7 +1113,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.12
+      "access_factor": 1.12,
+      "level": 1,
+      "x": 10,
+      "y": 30,
+      "z": 0
     },
     {
       "id": "C018",
@@ -1040,7 +1128,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.24
+      "access_factor": 1.24,
+      "level": 1,
+      "x": 10,
+      "y": 35,
+      "z": 0
     },
     {
       "id": "C019",
@@ -1051,7 +1143,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.36
+      "access_factor": 1.36,
+      "level": 1,
+      "x": 10,
+      "y": 40,
+      "z": 0
     },
     {
       "id": "C020",
@@ -1062,7 +1158,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.48
+      "access_factor": 1.48,
+      "level": 1,
+      "x": 10,
+      "y": 45,
+      "z": 0
     },
     {
       "id": "C021",
@@ -1073,7 +1173,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.0
+      "access_factor": 1.0,
+      "level": 1,
+      "x": 18,
+      "y": 0,
+      "z": 0
     },
     {
       "id": "C022",
@@ -1084,7 +1188,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.12
+      "access_factor": 1.12,
+      "level": 1,
+      "x": 18,
+      "y": 5,
+      "z": 0
     },
     {
       "id": "C023",
@@ -1095,7 +1203,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.24
+      "access_factor": 1.24,
+      "level": 1,
+      "x": 18,
+      "y": 10,
+      "z": 0
     },
     {
       "id": "C024",
@@ -1106,7 +1218,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.36
+      "access_factor": 1.36,
+      "level": 1,
+      "x": 18,
+      "y": 15,
+      "z": 0
     },
     {
       "id": "C025",
@@ -1117,7 +1233,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.48
+      "access_factor": 1.48,
+      "level": 1,
+      "x": 18,
+      "y": 20,
+      "z": 0
     },
     {
       "id": "C026",
@@ -1128,7 +1248,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.0
+      "access_factor": 1.0,
+      "level": 1,
+      "x": 18,
+      "y": 25,
+      "z": 0
     },
     {
       "id": "C027",
@@ -1139,7 +1263,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.12
+      "access_factor": 1.12,
+      "level": 1,
+      "x": 18,
+      "y": 30,
+      "z": 0
     },
     {
       "id": "C028",
@@ -1150,7 +1278,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.24
+      "access_factor": 1.24,
+      "level": 1,
+      "x": 18,
+      "y": 35,
+      "z": 0
     },
     {
       "id": "C029",
@@ -1161,7 +1293,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.36
+      "access_factor": 1.36,
+      "level": 1,
+      "x": 18,
+      "y": 40,
+      "z": 0
     },
     {
       "id": "C030",
@@ -1172,7 +1308,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.48
+      "access_factor": 1.48,
+      "level": 1,
+      "x": 18,
+      "y": 45,
+      "z": 0
     },
     {
       "id": "C031",
@@ -1183,7 +1323,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.0
+      "access_factor": 1.0,
+      "level": 1,
+      "x": 26,
+      "y": 0,
+      "z": 0
     },
     {
       "id": "C032",
@@ -1194,7 +1338,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.12
+      "access_factor": 1.12,
+      "level": 1,
+      "x": 26,
+      "y": 5,
+      "z": 0
     },
     {
       "id": "C033",
@@ -1205,7 +1353,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.24
+      "access_factor": 1.24,
+      "level": 1,
+      "x": 26,
+      "y": 10,
+      "z": 0
     },
     {
       "id": "C034",
@@ -1216,7 +1368,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.36
+      "access_factor": 1.36,
+      "level": 1,
+      "x": 26,
+      "y": 15,
+      "z": 0
     },
     {
       "id": "C035",
@@ -1227,7 +1383,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.48
+      "access_factor": 1.48,
+      "level": 1,
+      "x": 26,
+      "y": 20,
+      "z": 0
     },
     {
       "id": "C036",
@@ -1238,7 +1398,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.0
+      "access_factor": 1.0,
+      "level": 1,
+      "x": 26,
+      "y": 25,
+      "z": 0
     },
     {
       "id": "C037",
@@ -1249,7 +1413,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.12
+      "access_factor": 1.12,
+      "level": 1,
+      "x": 26,
+      "y": 30,
+      "z": 0
     },
     {
       "id": "C038",
@@ -1260,7 +1428,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.24
+      "access_factor": 1.24,
+      "level": 1,
+      "x": 26,
+      "y": 35,
+      "z": 0
     },
     {
       "id": "C039",
@@ -1271,7 +1443,11 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.36
+      "access_factor": 1.36,
+      "level": 1,
+      "x": 26,
+      "y": 40,
+      "z": 0
     },
     {
       "id": "C040",
@@ -1282,10 +1458,1243 @@
         1.0,
         1.0
       ],
-      "access_factor": 1.48
+      "access_factor": 1.48,
+      "level": 1,
+      "x": 26,
+      "y": 45,
+      "z": 0
+    },
+    {
+      "id": "C041",
+      "node_id": "N01",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 2,
+      "x": 2,
+      "y": 0,
+      "z": 1
+    },
+    {
+      "id": "C042",
+      "node_id": "N02",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 2,
+      "x": 2,
+      "y": 5,
+      "z": 1
+    },
+    {
+      "id": "C043",
+      "node_id": "N03",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 2,
+      "x": 2,
+      "y": 10,
+      "z": 1
+    },
+    {
+      "id": "C044",
+      "node_id": "N04",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 2,
+      "x": 2,
+      "y": 15,
+      "z": 1
+    },
+    {
+      "id": "C045",
+      "node_id": "N05",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 2,
+      "x": 2,
+      "y": 20,
+      "z": 1
+    },
+    {
+      "id": "C046",
+      "node_id": "N06",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 2,
+      "x": 2,
+      "y": 25,
+      "z": 1
+    },
+    {
+      "id": "C047",
+      "node_id": "N07",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 2,
+      "x": 2,
+      "y": 30,
+      "z": 1
+    },
+    {
+      "id": "C048",
+      "node_id": "N08",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 2,
+      "x": 2,
+      "y": 35,
+      "z": 1
+    },
+    {
+      "id": "C049",
+      "node_id": "N09",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 2,
+      "x": 2,
+      "y": 40,
+      "z": 1
+    },
+    {
+      "id": "C050",
+      "node_id": "N10",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 2,
+      "x": 2,
+      "y": 45,
+      "z": 1
+    },
+    {
+      "id": "C051",
+      "node_id": "N11",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 2,
+      "x": 10,
+      "y": 0,
+      "z": 1
+    },
+    {
+      "id": "C052",
+      "node_id": "N12",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 2,
+      "x": 10,
+      "y": 5,
+      "z": 1
+    },
+    {
+      "id": "C053",
+      "node_id": "N13",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 2,
+      "x": 10,
+      "y": 10,
+      "z": 1
+    },
+    {
+      "id": "C054",
+      "node_id": "N14",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 2,
+      "x": 10,
+      "y": 15,
+      "z": 1
+    },
+    {
+      "id": "C055",
+      "node_id": "N15",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 2,
+      "x": 10,
+      "y": 20,
+      "z": 1
+    },
+    {
+      "id": "C056",
+      "node_id": "N16",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 2,
+      "x": 10,
+      "y": 25,
+      "z": 1
+    },
+    {
+      "id": "C057",
+      "node_id": "N17",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 2,
+      "x": 10,
+      "y": 30,
+      "z": 1
+    },
+    {
+      "id": "C058",
+      "node_id": "N18",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 2,
+      "x": 10,
+      "y": 35,
+      "z": 1
+    },
+    {
+      "id": "C059",
+      "node_id": "N19",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 2,
+      "x": 10,
+      "y": 40,
+      "z": 1
+    },
+    {
+      "id": "C060",
+      "node_id": "N20",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 2,
+      "x": 10,
+      "y": 45,
+      "z": 1
+    },
+    {
+      "id": "C061",
+      "node_id": "N21",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 2,
+      "x": 18,
+      "y": 0,
+      "z": 1
+    },
+    {
+      "id": "C062",
+      "node_id": "N22",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 2,
+      "x": 18,
+      "y": 5,
+      "z": 1
+    },
+    {
+      "id": "C063",
+      "node_id": "N23",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 2,
+      "x": 18,
+      "y": 10,
+      "z": 1
+    },
+    {
+      "id": "C064",
+      "node_id": "N24",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 2,
+      "x": 18,
+      "y": 15,
+      "z": 1
+    },
+    {
+      "id": "C065",
+      "node_id": "N25",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 2,
+      "x": 18,
+      "y": 20,
+      "z": 1
+    },
+    {
+      "id": "C066",
+      "node_id": "N26",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 2,
+      "x": 18,
+      "y": 25,
+      "z": 1
+    },
+    {
+      "id": "C067",
+      "node_id": "N27",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 2,
+      "x": 18,
+      "y": 30,
+      "z": 1
+    },
+    {
+      "id": "C068",
+      "node_id": "N28",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 2,
+      "x": 18,
+      "y": 35,
+      "z": 1
+    },
+    {
+      "id": "C069",
+      "node_id": "N29",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 2,
+      "x": 18,
+      "y": 40,
+      "z": 1
+    },
+    {
+      "id": "C070",
+      "node_id": "N30",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 2,
+      "x": 18,
+      "y": 45,
+      "z": 1
+    },
+    {
+      "id": "C071",
+      "node_id": "N31",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 2,
+      "x": 26,
+      "y": 0,
+      "z": 1
+    },
+    {
+      "id": "C072",
+      "node_id": "N32",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 2,
+      "x": 26,
+      "y": 5,
+      "z": 1
+    },
+    {
+      "id": "C073",
+      "node_id": "N33",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 2,
+      "x": 26,
+      "y": 10,
+      "z": 1
+    },
+    {
+      "id": "C074",
+      "node_id": "N34",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 2,
+      "x": 26,
+      "y": 15,
+      "z": 1
+    },
+    {
+      "id": "C075",
+      "node_id": "N35",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 2,
+      "x": 26,
+      "y": 20,
+      "z": 1
+    },
+    {
+      "id": "C076",
+      "node_id": "N36",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 2,
+      "x": 26,
+      "y": 25,
+      "z": 1
+    },
+    {
+      "id": "C077",
+      "node_id": "N37",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 2,
+      "x": 26,
+      "y": 30,
+      "z": 1
+    },
+    {
+      "id": "C078",
+      "node_id": "N38",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 2,
+      "x": 26,
+      "y": 35,
+      "z": 1
+    },
+    {
+      "id": "C079",
+      "node_id": "N39",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 2,
+      "x": 26,
+      "y": 40,
+      "z": 1
+    },
+    {
+      "id": "C080",
+      "node_id": "N40",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 2,
+      "x": 26,
+      "y": 45,
+      "z": 1
+    },
+    {
+      "id": "C081",
+      "node_id": "N01",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 3,
+      "x": 2,
+      "y": 0,
+      "z": 2
+    },
+    {
+      "id": "C082",
+      "node_id": "N02",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 3,
+      "x": 2,
+      "y": 5,
+      "z": 2
+    },
+    {
+      "id": "C083",
+      "node_id": "N03",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 3,
+      "x": 2,
+      "y": 10,
+      "z": 2
+    },
+    {
+      "id": "C084",
+      "node_id": "N04",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 3,
+      "x": 2,
+      "y": 15,
+      "z": 2
+    },
+    {
+      "id": "C085",
+      "node_id": "N05",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 3,
+      "x": 2,
+      "y": 20,
+      "z": 2
+    },
+    {
+      "id": "C086",
+      "node_id": "N06",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 3,
+      "x": 2,
+      "y": 25,
+      "z": 2
+    },
+    {
+      "id": "C087",
+      "node_id": "N07",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 3,
+      "x": 2,
+      "y": 30,
+      "z": 2
+    },
+    {
+      "id": "C088",
+      "node_id": "N08",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 3,
+      "x": 2,
+      "y": 35,
+      "z": 2
+    },
+    {
+      "id": "C089",
+      "node_id": "N09",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 3,
+      "x": 2,
+      "y": 40,
+      "z": 2
+    },
+    {
+      "id": "C090",
+      "node_id": "N10",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 3,
+      "x": 2,
+      "y": 45,
+      "z": 2
+    },
+    {
+      "id": "C091",
+      "node_id": "N11",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 3,
+      "x": 10,
+      "y": 0,
+      "z": 2
+    },
+    {
+      "id": "C092",
+      "node_id": "N12",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 3,
+      "x": 10,
+      "y": 5,
+      "z": 2
+    },
+    {
+      "id": "C093",
+      "node_id": "N13",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 3,
+      "x": 10,
+      "y": 10,
+      "z": 2
+    },
+    {
+      "id": "C094",
+      "node_id": "N14",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 3,
+      "x": 10,
+      "y": 15,
+      "z": 2
+    },
+    {
+      "id": "C095",
+      "node_id": "N15",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 3,
+      "x": 10,
+      "y": 20,
+      "z": 2
+    },
+    {
+      "id": "C096",
+      "node_id": "N16",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 3,
+      "x": 10,
+      "y": 25,
+      "z": 2
+    },
+    {
+      "id": "C097",
+      "node_id": "N17",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 3,
+      "x": 10,
+      "y": 30,
+      "z": 2
+    },
+    {
+      "id": "C098",
+      "node_id": "N18",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 3,
+      "x": 10,
+      "y": 35,
+      "z": 2
+    },
+    {
+      "id": "C099",
+      "node_id": "N19",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 3,
+      "x": 10,
+      "y": 40,
+      "z": 2
+    },
+    {
+      "id": "C100",
+      "node_id": "N20",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 3,
+      "x": 10,
+      "y": 45,
+      "z": 2
+    },
+    {
+      "id": "C101",
+      "node_id": "N21",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 3,
+      "x": 18,
+      "y": 0,
+      "z": 2
+    },
+    {
+      "id": "C102",
+      "node_id": "N22",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 3,
+      "x": 18,
+      "y": 5,
+      "z": 2
+    },
+    {
+      "id": "C103",
+      "node_id": "N23",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 3,
+      "x": 18,
+      "y": 10,
+      "z": 2
+    },
+    {
+      "id": "C104",
+      "node_id": "N24",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 3,
+      "x": 18,
+      "y": 15,
+      "z": 2
+    },
+    {
+      "id": "C105",
+      "node_id": "N25",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 3,
+      "x": 18,
+      "y": 20,
+      "z": 2
+    },
+    {
+      "id": "C106",
+      "node_id": "N26",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 3,
+      "x": 18,
+      "y": 25,
+      "z": 2
+    },
+    {
+      "id": "C107",
+      "node_id": "N27",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 3,
+      "x": 18,
+      "y": 30,
+      "z": 2
+    },
+    {
+      "id": "C108",
+      "node_id": "N28",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 3,
+      "x": 18,
+      "y": 35,
+      "z": 2
+    },
+    {
+      "id": "C109",
+      "node_id": "N29",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 3,
+      "x": 18,
+      "y": 40,
+      "z": 2
+    },
+    {
+      "id": "C110",
+      "node_id": "N30",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 3,
+      "x": 18,
+      "y": 45,
+      "z": 2
+    },
+    {
+      "id": "C111",
+      "node_id": "N31",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 3,
+      "x": 26,
+      "y": 0,
+      "z": 2
+    },
+    {
+      "id": "C112",
+      "node_id": "N32",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 3,
+      "x": 26,
+      "y": 5,
+      "z": 2
+    },
+    {
+      "id": "C113",
+      "node_id": "N33",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 3,
+      "x": 26,
+      "y": 10,
+      "z": 2
+    },
+    {
+      "id": "C114",
+      "node_id": "N34",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 3,
+      "x": 26,
+      "y": 15,
+      "z": 2
+    },
+    {
+      "id": "C115",
+      "node_id": "N35",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 3,
+      "x": 26,
+      "y": 20,
+      "z": 2
+    },
+    {
+      "id": "C116",
+      "node_id": "N36",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.0,
+      "level": 3,
+      "x": 26,
+      "y": 25,
+      "z": 2
+    },
+    {
+      "id": "C117",
+      "node_id": "N37",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.12,
+      "level": 3,
+      "x": 26,
+      "y": 30,
+      "z": 2
+    },
+    {
+      "id": "C118",
+      "node_id": "N38",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.24,
+      "level": 3,
+      "x": 26,
+      "y": 35,
+      "z": 2
+    },
+    {
+      "id": "C119",
+      "node_id": "N39",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.36,
+      "level": 3,
+      "x": 26,
+      "y": 40,
+      "z": 2
+    },
+    {
+      "id": "C120",
+      "node_id": "N40",
+      "max_mass_kg": 150,
+      "size_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "access_factor": 1.48,
+      "level": 3,
+      "x": 26,
+      "y": 45,
+      "z": 2
     }
   ],
   "receiving_node": "R",
   "dispatch_node": "D",
-  "speed_m_s": 1.2
+  "speed_m_s": 1.2,
+  "building": {
+    "length_m": 50,
+    "width_m": 55,
+    "height_m": 4,
+    "aisles": 6,
+    "aisle_width_m": 3,
+    "racks": 4,
+    "sections": 40,
+    "levels": 3,
+    "pitch_m": 5,
+    "aisle_pitch_m": 8
+  },
+  "equipment": {
+    "up_m_s": 0.5,
+    "down_m_s": 0.6,
+    "grab_s": 2,
+    "capacity_kg": 18,
+    "capacity_m3": 0.12,
+    "workers": 1,
+    "trucks": 1
+  },
+  "receiving_nodes": [
+    "R",
+    "R2"
+  ],
+  "dispatch_nodes": [
+    "D",
+    "D2"
+  ]
 }

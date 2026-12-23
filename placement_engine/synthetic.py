@@ -31,7 +31,8 @@ def generate_dataset(
     rng = random.Random(seed)
     output.mkdir(parents=True, exist_ok=True)
 
-    nodes = [{"id": "R", "x": -6, "y": 0}, {"id": "D", "x": 40, "y": 45}]
+    # Выдача находится в шести метрах над N40 и не совпадает с узлом сетки.
+    nodes = [{"id": "R", "x": -6, "y": 0}, {"id": "D", "x": 24, "y": 51}]
     node_grid = []
     for aisle in range(6):
         row_nodes = []
@@ -73,6 +74,17 @@ def generate_dataset(
         "speed_m_s": 1.2,
     }
 
+    warehouse["building"] = dict(length_m=50, width_m=55, height_m=4,
+        aisles=6, aisle_width_m=3, racks=math.ceil(cell_count/10), sections=cell_count,
+        levels=3, pitch_m=5, aisle_pitch_m=8)
+    warehouse["equipment"] = dict(up_m_s=.5, down_m_s=.6, grab_s=2,
+                                   capacity_kg=18, capacity_m3=.12, workers=1, trucks=1)
+    coords = {n["id"]: n for n in nodes}
+    warehouse["cells"] = [
+        dict(c, id=f"C{level*cell_count+i:03d}", level=level+1,
+             x=coords[c["node_id"]]["x"]+2, y=coords[c["node_id"]]["y"], z=level)
+        for level in range(3) for i,c in enumerate(cells,1)
+    ]
     skus = [f"SKU{index + 1:03d}" for index in range(sku_count)]
     products = []
     for sku in skus:
@@ -90,6 +102,9 @@ def generate_dataset(
             "pick_s": round(rng.uniform(2.0, 12.0), 2),
             "put_s": round(rng.uniform(2.0, 10.0), 2),
         })
+    for p in products:
+        p.update(max_stock=60, initial_stock=60, unit_size_m=[.2,.2,.2],
+                 unit_mass_kg=min(p["unit_mass_kg"],2.5))
     initial = {
         "assignments": [
             {"sku": sku, "cell_id": cells[index]["id"]}
@@ -110,7 +125,7 @@ def generate_dataset(
             popularity = 2.4 if index // 5 == active_group else 0.65
             seasonal = 1.0 + 0.3 * math.sin((day_index + index * 3) * math.tau / 45)
             weights.append(base * popularity * seasonal)
-        for _ in range(rng.randint(8, 14)):
+        for serial in range(rng.randint(8, 14)):
             positions = rng.randint(1, min(6, sku_count))
             chosen = rng.choices(skus, weights=weights, k=positions * 3)
             unique = list(dict.fromkeys(chosen))
@@ -122,7 +137,7 @@ def generate_dataset(
             minute = rng.randint(0, 59)
             orders.append({
                 "id": f"O{order_id:06d}",
-                "timestamp": f"{current.isoformat()}T{hour:02d}:{minute:02d}:00Z",
+                "timestamp": f"{current.isoformat()}T{hour:02d}:{minute:02d}:{serial:02d}Z",
                 "items": [
                     {"sku": sku, "qty": rng.randint(1, 4)}
                     for sku in selected
@@ -130,18 +145,24 @@ def generate_dataset(
             })
             order_id += 1
 
-        for index, sku in enumerate(skus):
-            interval = 18 + index % 8
-            if day_index >= (index * 7) % interval and (day_index - (index * 7) % interval) % interval == 0:
-                hour = rng.randint(5, 6)
-                receipts.append({
-                    "id": f"I{receipt_id:06d}",
-                    "timestamp": f"{current.isoformat()}T{hour:02d}:30:00Z",
-                    "sku": sku,
-                    "qty": rng.randint(5, 14),
-                })
-                receipt_id += 1
+    # Пополняем до максимума перед следующим заказом при остатке <= 20.
+    balance = {sku:60 for sku in skus}
+    for order in sorted(orders,key=lambda o:o["timestamp"]):
+        for line in order["items"]:
+            sku=line["sku"]
+            if int(sku[-3:]) % 2:
+                line["qty"] = (line["qty"]+1)//2
+            if balance[sku] <= 20:
+                receipts.append(dict(id=f"I{receipt_id:06d}",timestamp=order["timestamp"],
+                                     sku=sku,qty=60-balance[sku]))
+                receipt_id+=1
+                balance[sku]=60
+            balance[sku]-=line["qty"]
 
+    warehouse["nodes"] += [dict(id="R2",x=42,y=0),dict(id="D2",x=0,y=51)]
+    warehouse["edges"] += [dict(u="R2",v="N51",length_m=2),dict(u="D2",v="N10",length_m=6)]
+    warehouse["receiving_nodes"]=["R","R2"]
+    warehouse["dispatch_nodes"]=["D","D2"]
     write_json(output / "warehouse.json", warehouse)
     write_json(output / "products.json", {"products": products})
     write_json(output / "orders.json", {"orders": orders, "receipts": receipts})

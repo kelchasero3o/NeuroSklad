@@ -10,14 +10,14 @@ def main() -> int:
     if not ok:
         print("Требуется Python 3.12")
 
-    for package in ("PySide6", "matplotlib"):
+    for package in ("numpy", "scipy", "sklearn", "joblib", "PySide6", "matplotlib"):
         try:
             module = importlib.import_module(package)
         except ImportError as exc:
             print(f"{package}: не установлен ({exc})")
             ok = False
         else:
-            print(f"{package}: {module.__version__}")
+            print(f"{package}: {getattr(module, '__version__', 'установлен')}")
 
     return 0 if ok else 1
 

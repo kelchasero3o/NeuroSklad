@@ -5,390 +5,420 @@
       "name": "Промышленная деталь 001",
       "unit_mass_kg": 0.567,
       "unit_size_m": [
-        0.291,
-        0.176,
-        0.152
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 13,
+      "max_stock": 60,
       "pick_s": 3.02,
-      "put_s": 7.93
+      "put_s": 7.93,
+      "initial_stock": 60
     },
     {
       "sku": "SKU002",
       "name": "Промышленная деталь 002",
       "unit_mass_kg": 0.487,
       "unit_size_m": [
-        0.217,
-        0.127,
-        0.17
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 12,
+      "max_stock": 60,
       "pick_s": 7.05,
-      "put_s": 2.21
+      "put_s": 2.21,
+      "initial_stock": 60
     },
     {
       "sku": "SKU003",
       "name": "Промышленная деталь 003",
-      "unit_mass_kg": 2.563,
+      "unit_mass_kg": 2.5,
       "unit_size_m": [
-        0.281,
-        0.216,
-        0.223
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 9,
+      "max_stock": 60,
       "pick_s": 4.78,
-      "put_s": 8.95
+      "put_s": 8.95,
+      "initial_stock": 60
     },
     {
       "sku": "SKU004",
       "name": "Промышленная деталь 004",
-      "unit_mass_kg": 2.859,
+      "unit_mass_kg": 2.5,
       "unit_size_m": [
-        0.281,
-        0.198,
-        0.156
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 14,
+      "max_stock": 60,
       "pick_s": 11.57,
-      "put_s": 4.69
+      "put_s": 4.69,
+      "initial_stock": 60
     },
     {
       "sku": "SKU005",
       "name": "Промышленная деталь 005",
       "unit_mass_kg": 1.454,
       "unit_size_m": [
-        0.203,
-        0.199,
-        0.181
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 8,
+      "max_stock": 60,
       "pick_s": 2.43,
-      "put_s": 5.68
+      "put_s": 5.68,
+      "initial_stock": 60
     },
     {
       "sku": "SKU006",
       "name": "Промышленная деталь 006",
-      "unit_mass_kg": 3.411,
+      "unit_mass_kg": 2.5,
       "unit_size_m": [
-        0.207,
-        0.247,
-        0.311
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 8,
+      "max_stock": 60,
       "pick_s": 8.19,
-      "put_s": 8.89
+      "put_s": 8.89,
+      "initial_stock": 60
     },
     {
       "sku": "SKU007",
       "name": "Промышленная деталь 007",
       "unit_mass_kg": 0.835,
       "unit_size_m": [
-        0.136,
-        0.272,
-        0.298
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 12,
+      "max_stock": 60,
       "pick_s": 11.85,
-      "put_s": 8.84
+      "put_s": 8.84,
+      "initial_stock": 60
     },
     {
       "sku": "SKU008",
       "name": "Промышленная деталь 008",
       "unit_mass_kg": 0.533,
       "unit_size_m": [
-        0.184,
-        0.266,
-        0.204
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 14,
+      "max_stock": 60,
       "pick_s": 5.7,
-      "put_s": 3.68
+      "put_s": 3.68,
+      "initial_stock": 60
     },
     {
       "sku": "SKU009",
       "name": "Промышленная деталь 009",
-      "unit_mass_kg": 2.516,
+      "unit_mass_kg": 2.5,
       "unit_size_m": [
-        0.277,
-        0.136,
-        0.266
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 10,
+      "max_stock": 60,
       "pick_s": 7.34,
-      "put_s": 3.96
+      "put_s": 3.96,
+      "initial_stock": 60
     },
     {
       "sku": "SKU010",
       "name": "Промышленная деталь 010",
       "unit_mass_kg": 1.452,
       "unit_size_m": [
-        0.348,
-        0.267,
-        0.248
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 11,
+      "max_stock": 60,
       "pick_s": 8.85,
-      "put_s": 8.74
+      "put_s": 8.74,
+      "initial_stock": 60
     },
     {
       "sku": "SKU011",
       "name": "Промышленная деталь 011",
       "unit_mass_kg": 0.385,
       "unit_size_m": [
-        0.309,
-        0.305,
-        0.212
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 14,
+      "max_stock": 60,
       "pick_s": 2.66,
-      "put_s": 9.31
+      "put_s": 9.31,
+      "initial_stock": 60
     },
     {
       "sku": "SKU012",
       "name": "Промышленная деталь 012",
-      "unit_mass_kg": 3.092,
+      "unit_mass_kg": 2.5,
       "unit_size_m": [
-        0.192,
-        0.271,
-        0.211
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 12,
+      "max_stock": 60,
       "pick_s": 11.15,
-      "put_s": 5.67
+      "put_s": 5.67,
+      "initial_stock": 60
     },
     {
       "sku": "SKU013",
       "name": "Промышленная деталь 013",
       "unit_mass_kg": 0.661,
       "unit_size_m": [
-        0.291,
-        0.244,
-        0.292
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 10,
+      "max_stock": 60,
       "pick_s": 6.28,
-      "put_s": 6.67
+      "put_s": 6.67,
+      "initial_stock": 60
     },
     {
       "sku": "SKU014",
       "name": "Промышленная деталь 014",
       "unit_mass_kg": 0.924,
       "unit_size_m": [
-        0.349,
-        0.237,
-        0.141
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 10,
+      "max_stock": 60,
       "pick_s": 2.47,
-      "put_s": 2.88
+      "put_s": 2.88,
+      "initial_stock": 60
     },
     {
       "sku": "SKU015",
       "name": "Промышленная деталь 015",
       "unit_mass_kg": 0.728,
       "unit_size_m": [
-        0.277,
-        0.257,
-        0.208
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 13,
+      "max_stock": 60,
       "pick_s": 7.96,
-      "put_s": 5.74
+      "put_s": 5.74,
+      "initial_stock": 60
     },
     {
       "sku": "SKU016",
       "name": "Промышленная деталь 016",
-      "unit_mass_kg": 3.405,
+      "unit_mass_kg": 2.5,
       "unit_size_m": [
-        0.318,
-        0.123,
-        0.286
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 10,
+      "max_stock": 60,
       "pick_s": 8.82,
-      "put_s": 6.3
+      "put_s": 6.3,
+      "initial_stock": 60
     },
     {
       "sku": "SKU017",
       "name": "Промышленная деталь 017",
-      "unit_mass_kg": 2.736,
+      "unit_mass_kg": 2.5,
       "unit_size_m": [
-        0.198,
-        0.188,
-        0.156
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 10,
+      "max_stock": 60,
       "pick_s": 2.03,
-      "put_s": 7.78
+      "put_s": 7.78,
+      "initial_stock": 60
     },
     {
       "sku": "SKU018",
       "name": "Промышленная деталь 018",
       "unit_mass_kg": 1.069,
       "unit_size_m": [
-        0.235,
-        0.161,
-        0.33
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 13,
+      "max_stock": 60,
       "pick_s": 10.71,
-      "put_s": 4.39
+      "put_s": 4.39,
+      "initial_stock": 60
     },
     {
       "sku": "SKU019",
       "name": "Промышленная деталь 019",
       "unit_mass_kg": 1.875,
       "unit_size_m": [
-        0.166,
-        0.206,
-        0.157
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 13,
+      "max_stock": 60,
       "pick_s": 11.53,
-      "put_s": 9.38
+      "put_s": 9.38,
+      "initial_stock": 60
     },
     {
       "sku": "SKU020",
       "name": "Промышленная деталь 020",
       "unit_mass_kg": 2.177,
       "unit_size_m": [
-        0.232,
-        0.146,
-        0.203
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 8,
+      "max_stock": 60,
       "pick_s": 11.85,
-      "put_s": 8.45
+      "put_s": 8.45,
+      "initial_stock": 60
     },
     {
       "sku": "SKU021",
       "name": "Промышленная деталь 021",
       "unit_mass_kg": 0.391,
       "unit_size_m": [
-        0.322,
-        0.338,
-        0.14
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 9,
+      "max_stock": 60,
       "pick_s": 6.86,
-      "put_s": 2.55
+      "put_s": 2.55,
+      "initial_stock": 60
     },
     {
       "sku": "SKU022",
       "name": "Промышленная деталь 022",
       "unit_mass_kg": 1.958,
       "unit_size_m": [
-        0.149,
-        0.272,
-        0.338
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 14,
+      "max_stock": 60,
       "pick_s": 3.65,
-      "put_s": 6.22
+      "put_s": 6.22,
+      "initial_stock": 60
     },
     {
       "sku": "SKU023",
       "name": "Промышленная деталь 023",
       "unit_mass_kg": 1.596,
       "unit_size_m": [
-        0.169,
-        0.244,
-        0.288
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 12,
+      "max_stock": 60,
       "pick_s": 4.01,
-      "put_s": 4.49
+      "put_s": 4.49,
+      "initial_stock": 60
     },
     {
       "sku": "SKU024",
       "name": "Промышленная деталь 024",
       "unit_mass_kg": 2.345,
       "unit_size_m": [
-        0.221,
-        0.239,
-        0.148
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 13,
+      "max_stock": 60,
       "pick_s": 4.25,
-      "put_s": 4.7
+      "put_s": 4.7,
+      "initial_stock": 60
     },
     {
       "sku": "SKU025",
       "name": "Промышленная деталь 025",
       "unit_mass_kg": 2.028,
       "unit_size_m": [
-        0.255,
-        0.122,
-        0.283
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 12,
+      "max_stock": 60,
       "pick_s": 2.59,
-      "put_s": 2.54
+      "put_s": 2.54,
+      "initial_stock": 60
     },
     {
       "sku": "SKU026",
       "name": "Промышленная деталь 026",
-      "unit_mass_kg": 3.037,
+      "unit_mass_kg": 2.5,
       "unit_size_m": [
-        0.136,
-        0.175,
-        0.274
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 8,
+      "max_stock": 60,
       "pick_s": 4.14,
-      "put_s": 3.06
+      "put_s": 3.06,
+      "initial_stock": 60
     },
     {
       "sku": "SKU027",
       "name": "Промышленная деталь 027",
       "unit_mass_kg": 2.101,
       "unit_size_m": [
-        0.176,
-        0.229,
-        0.214
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 12,
+      "max_stock": 60,
       "pick_s": 2.94,
-      "put_s": 7.27
+      "put_s": 7.27,
+      "initial_stock": 60
     },
     {
       "sku": "SKU028",
       "name": "Промышленная деталь 028",
       "unit_mass_kg": 1.598,
       "unit_size_m": [
-        0.227,
-        0.288,
-        0.275
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 10,
+      "max_stock": 60,
       "pick_s": 11.84,
-      "put_s": 2.79
+      "put_s": 2.79,
+      "initial_stock": 60
     },
     {
       "sku": "SKU029",
       "name": "Промышленная деталь 029",
-      "unit_mass_kg": 2.603,
+      "unit_mass_kg": 2.5,
       "unit_size_m": [
-        0.304,
-        0.145,
-        0.164
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 11,
+      "max_stock": 60,
       "pick_s": 7.36,
-      "put_s": 3.12
+      "put_s": 3.12,
+      "initial_stock": 60
     },
     {
       "sku": "SKU030",
       "name": "Промышленная деталь 030",
       "unit_mass_kg": 1.119,
       "unit_size_m": [
-        0.177,
-        0.332,
-        0.222
+        0.2,
+        0.2,
+        0.2
       ],
-      "max_stock": 9,
+      "max_stock": 60,
       "pick_s": 10.61,
-      "put_s": 6.4
+      "put_s": 6.4,
+      "initial_stock": 60
     }
   ]
 }

@@ -107,7 +107,46 @@ def validate_warehouse(warehouse: dict) -> dict:
         value = _identifier(warehouse.get(field), f"warehouse.{field}")
         if value not in node_set:
             raise PlacementError(f"warehouse.{field} ссылается на неизвестный узел {value}")
+    for kind in ("receiving","dispatch"):
+        key = kind+"_nodes"
+        if key in warehouse:
+            values = warehouse[key]
+            if (not isinstance(values,list) or not values or
+                any(not isinstance(n,str) or n not in node_set for n in values) or
+                len(set(values)) != len(values) or warehouse[kind+"_node"] not in values):
+                raise PlacementError(f"Недопустимые порты {key}")
+    if set(warehouse.get("receiving_nodes",[warehouse["receiving_node"]])) & set(warehouse.get("dispatch_nodes",[warehouse["dispatch_node"]])):
+        raise PlacementError("Входы и выходы должны быть различны")
     _number(warehouse.get("speed_m_s"), "warehouse.speed_m_s", minimum=0, strict=True)
+    if "building" in warehouse or "equipment" in warehouse:
+        b = _object(warehouse.get("building"), "building")
+        eq = _object(warehouse.get("equipment"), "equipment")
+        for field in ("workers", "trucks"):
+            if type(eq.get(field)) is not int or eq[field] != 1:
+                raise PlacementError("Основной сценарий требует одного оператора и погрузчика")
+        for field in ("levels", "aisles", "racks", "sections"):
+            if type(b.get(field)) is not int or b[field] < 1:
+                raise PlacementError(f"Недопустимый параметр {field}")
+        for field in ("aisle_width_m","pitch_m","aisle_pitch_m"):
+            _number(b.get(field),field,strict=True)
+        for k in ("up_m_s","down_m_s","capacity_kg","capacity_m3"):
+            _number(eq.get(k),k,strict=True)
+        _number(eq.get("grab_s"),"grab_s")
+        for key in ("length_m","width_m","height_m"):
+            _number(b.get(key),key,strict=True)
+        positions=set()
+        for c in cells:
+            z=_number(c.get("z"),"z")
+            if type(c.get("level")) is not int:
+                raise PlacementError("Не задан номер яруса")
+            for axis,lower,span,extent in zip("xy",(-7,-1),("length_m","width_m"),c["size_m"]):
+                center=_number(c.get(axis),axis,minimum=-math.inf)
+                if center-extent/2<lower or center+extent/2>lower+b[span]:
+                    raise PlacementError("Ячейка вне здания")
+            key=(c["x"],c["y"],z)
+            if key in positions or z+c["size_m"][2]>b["height_m"] or not 1<=c["level"]<=b["levels"]:
+                raise PlacementError("Ошибочная позиция ячейки")
+            positions.add(key)
     return warehouse
 
 
@@ -179,7 +218,8 @@ def placement_pair_is_feasible(product: dict, cell: dict) -> bool:
     return (
         product["max_stock"] * product["unit_mass_kg"] <= cell["max_mass_kg"]
         and all(unit <= bound for unit, bound in zip(unit_size, cell_size))
-        and product["max_stock"] * unit_volume <= cell_volume
+        and product["max_stock"] * unit_volume <= cell_volume + 1e-12
+        and product["max_stock"] <= math.prod(int(s/u+1e-10) for s,u in zip(cell_size,unit_size))
     )
 
 

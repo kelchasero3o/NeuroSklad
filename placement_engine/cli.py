@@ -35,13 +35,14 @@ def _parse_period(value: str) -> date:
 def _validate_reachability(placement: dict, warehouse: dict, matrix: dict) -> None:
     node_index = {node: index for index, node in enumerate(matrix["node_ids"])}
     times = matrix["travel_s"]
-    receiving = node_index[warehouse["receiving_node"]]
-    dispatch = node_index[warehouse["dispatch_node"]]
+    from warehouse_eval.graph import ports
+    receiving = [node_index[n] for n in ports(warehouse,True)]
+    dispatch = [node_index[n] for n in ports(warehouse)]
     cell_by_id = {cell["id"]: cell for cell in warehouse["cells"]}
     for assignment in placement["assignments"]:
         cell = cell_by_id[assignment["cell_id"]]
         index = node_index[cell["node_id"]]
-        if times[receiving][index] is None or times[dispatch][index] is None:
+        if all(times[i][index] is None for i in receiving) or all(times[i][index] is None for i in dispatch):
             raise PlacementError(
                 f"Исходное размещение SKU {assignment['sku']} содержит недостижимую ячейку {cell['id']}"
             )
@@ -64,7 +65,7 @@ def prepare_period(
     _validate_reachability(initial, warehouse, matrix)
 
     skus = [product["sku"] for product in products["products"]]
-    cell_count = len(warehouse["cells"])
+    cell_count = len({c["node_id"] for c in warehouse["cells"]})
     if not 20 <= len(skus) <= 40:
         raise PlacementError("По ТЗ каталог должен содержать от 20 до 40 SKU")
     if not 30 <= cell_count <= 60 or cell_count < len(skus):

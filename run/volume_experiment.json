@@ -1,0 +1,5565 @@
+{
+  "period": "2026-10-05",
+  "selected_skus": [
+    {
+      "sku": "SKU011",
+      "frequency": 190,
+      "unit_mass_kg": 0.45,
+      "unit_size_m": [
+        0.22,
+        0.18,
+        0.16
+      ],
+      "pick_s": 2.66,
+      "put_s": 9.31,
+      "box_volume_m3": 0.006336,
+      "max_stock_by_level": [
+        6,
+        12,
+        18,
+        28,
+        37,
+        47
+      ]
+    },
+    {
+      "sku": "SKU009",
+      "frequency": 244,
+      "unit_mass_kg": 0.85,
+      "unit_size_m": [
+        0.25,
+        0.2,
+        0.18
+      ],
+      "pick_s": 7.34,
+      "put_s": 3.96,
+      "box_volume_m3": 0.009,
+      "max_stock_by_level": [
+        4,
+        8,
+        13,
+        20,
+        26,
+        33
+      ]
+    },
+    {
+      "sku": "SKU008",
+      "frequency": 363,
+      "unit_mass_kg": 1.35,
+      "unit_size_m": [
+        0.2,
+        0.18,
+        0.3
+      ],
+      "pick_s": 5.7,
+      "put_s": 3.68,
+      "box_volume_m3": 0.010799999999999999,
+      "max_stock_by_level": [
+        3,
+        7,
+        11,
+        16,
+        22,
+        27
+      ]
+    },
+    {
+      "sku": "SKU029",
+      "frequency": 399,
+      "unit_mass_kg": 1.9,
+      "unit_size_m": [
+        0.3,
+        0.22,
+        0.2
+      ],
+      "pick_s": 7.36,
+      "put_s": 3.12,
+      "box_volume_m3": 0.013200000000000002,
+      "max_stock_by_level": [
+        3,
+        6,
+        9,
+        13,
+        18,
+        22
+      ]
+    },
+    {
+      "sku": "SKU018",
+      "frequency": 522,
+      "unit_mass_kg": 2.45,
+      "unit_size_m": [
+        0.24,
+        0.22,
+        0.25
+      ],
+      "pick_s": 10.71,
+      "put_s": 4.39,
+      "box_volume_m3": 0.0132,
+      "max_stock_by_level": [
+        3,
+        6,
+        9,
+        13,
+        18,
+        22
+      ]
+    },
+    {
+      "sku": "SKU004",
+      "frequency": 619,
+      "unit_mass_kg": 2.8,
+      "unit_size_m": [
+        0.32,
+        0.28,
+        0.2
+      ],
+      "pick_s": 11.57,
+      "put_s": 4.69,
+      "box_volume_m3": 0.017920000000000002,
+      "max_stock_by_level": [
+        2,
+        4,
+        6,
+        10,
+        13,
+        16
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "stock_volume_m3": 0.04,
+      "turnover_factor": 0.5,
+      "total_stock_m3": 0.221456,
+      "rows": [
+        {
+          "strategy": "A",
+          "level": 1,
+          "stock_volume_m3": 0.04,
+          "turnover_factor": 0.5,
+          "receiving_s": 7331.019066666668,
+          "picking_s": 12345.464133333333,
+          "total_s": 19676.483200000002,
+          "travel_m": 12864.0,
+          "horizontal_s": 10720.0,
+          "up_s": 0.0,
+          "down_s": 0.0,
+          "handling_s": 8956.4832,
+          "trips": 147,
+          "simulated_total_s": 19676.483200000002,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C011",
+            "SKU009": "C009",
+            "SKU008": "C008",
+            "SKU029": "C029",
+            "SKU018": "C018",
+            "SKU004": "C004"
+          }
+        },
+        {
+          "strategy": "Seq",
+          "level": 1,
+          "stock_volume_m3": 0.04,
+          "turnover_factor": 0.5,
+          "receiving_s": 7331.019066666668,
+          "picking_s": 12345.464133333333,
+          "total_s": 19676.483200000002,
+          "travel_m": 12864.0,
+          "horizontal_s": 10720.0,
+          "up_s": 0.0,
+          "down_s": 0.0,
+          "handling_s": 8956.4832,
+          "trips": 147,
+          "simulated_total_s": 19676.483200000002,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C011",
+            "SKU009": "C009",
+            "SKU008": "C008",
+            "SKU029": "C029",
+            "SKU018": "C018",
+            "SKU004": "C004"
+          }
+        },
+        {
+          "strategy": "Random",
+          "level": 1,
+          "stock_volume_m3": 0.04,
+          "turnover_factor": 0.5,
+          "receiving_s": 10091.053923752452,
+          "picking_s": 15137.67092958088,
+          "total_s": 25228.724853333333,
+          "travel_m": 16250.176454903529,
+          "horizontal_s": 13541.813712419611,
+          "up_s": 719.7374673727763,
+          "down_s": 599.7812228106469,
+          "handling_s": 10367.392450730313,
+          "trips": 147,
+          "simulated_total_s": 21592.448933333326,
+          "beta_adjusted": true,
+          "selected_cells": {
+            "SKU011": "C070",
+            "SKU009": "C001",
+            "SKU008": "C004",
+            "SKU029": "C071",
+            "SKU018": "C025",
+            "SKU004": "C079"
+          }
+        },
+        {
+          "strategy": "Near",
+          "level": 1,
+          "stock_volume_m3": 0.04,
+          "turnover_factor": 0.5,
+          "receiving_s": 9856.127733333335,
+          "picking_s": 10604.577600000004,
+          "total_s": 20460.70533333334,
+          "travel_m": 12098.0,
+          "horizontal_s": 10081.666666666666,
+          "up_s": 410.0,
+          "down_s": 341.6666666666666,
+          "handling_s": 9627.372000000003,
+          "trips": 147,
+          "simulated_total_s": 20460.70533333334,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C029",
+            "SKU009": "C110",
+            "SKU008": "C019",
+            "SKU029": "C070",
+            "SKU018": "C008",
+            "SKU004": "C010"
+          }
+        },
+        {
+          "strategy": "B",
+          "level": 1,
+          "stock_volume_m3": 0.04,
+          "turnover_factor": 0.5,
+          "receiving_s": 10000.423066666666,
+          "picking_s": 10678.859599999998,
+          "total_s": 20679.282666666666,
+          "travel_m": 12388.0,
+          "horizontal_s": 10323.333333333341,
+          "up_s": 388.0,
+          "down_s": 323.33333333333337,
+          "handling_s": 9644.615999999995,
+          "trips": 147,
+          "simulated_total_s": 20679.282666666666,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C110",
+            "SKU009": "C070",
+            "SKU008": "C029",
+            "SKU029": "C089",
+            "SKU018": "C049",
+            "SKU004": "C010"
+          }
+        },
+        {
+          "strategy": "C",
+          "level": 1,
+          "stock_volume_m3": 0.04,
+          "turnover_factor": 0.5,
+          "receiving_s": 9757.546133333333,
+          "picking_s": 10654.205066666666,
+          "total_s": 20411.7512,
+          "travel_m": 12052.0,
+          "horizontal_s": 10043.333333333334,
+          "up_s": 386.0,
+          "down_s": 321.6666666666668,
+          "handling_s": 9660.751200000006,
+          "trips": 147,
+          "simulated_total_s": 20411.7512,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C100",
+            "SKU009": "C020",
+            "SKU008": "C119",
+            "SKU029": "C110",
+            "SKU018": "C008",
+            "SKU004": "C010"
+          }
+        }
+      ],
+      "placements": {
+        "A": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C005"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C011"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C012"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C013"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C014"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C015"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C016"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C017"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C018"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C022"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C023"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C024"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C027"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C028"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C030"
+            }
+          ]
+        },
+        "Seq": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C005"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C011"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C012"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C013"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C014"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C015"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C016"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C017"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C018"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C022"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C023"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C024"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C027"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C028"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C030"
+            }
+          ]
+        },
+        "Random": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C047"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C085"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C072"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C083"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C057"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C093"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C094"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C114"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C115"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C056"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C106"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C034"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C071"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C081"
+            }
+          ]
+        },
+        "Near": {
+          "assignments": [
+            {
+              "sku": "SKU004",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU001",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C110"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C002"
+            }
+          ]
+        },
+        "B": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C110"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C037"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C007"
+            }
+          ]
+        },
+        "C": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C047"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C037"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C110"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C046"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "stock_volume_m3": 0.08,
+      "turnover_factor": 0.75,
+      "total_stock_m3": 0.453712,
+      "rows": [
+        {
+          "strategy": "A",
+          "level": 2,
+          "stock_volume_m3": 0.08,
+          "turnover_factor": 0.75,
+          "receiving_s": 7846.556800000001,
+          "picking_s": 12915.505866666666,
+          "total_s": 20762.06266666667,
+          "travel_m": 13520.0,
+          "horizontal_s": 11266.666666666666,
+          "up_s": 0.0,
+          "down_s": 0.0,
+          "handling_s": 9495.395999999995,
+          "trips": 157,
+          "simulated_total_s": 20762.06266666667,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C011",
+            "SKU009": "C009",
+            "SKU008": "C008",
+            "SKU029": "C029",
+            "SKU018": "C018",
+            "SKU004": "C004"
+          }
+        },
+        {
+          "strategy": "Seq",
+          "level": 2,
+          "stock_volume_m3": 0.08,
+          "turnover_factor": 0.75,
+          "receiving_s": 7846.556800000001,
+          "picking_s": 12915.505866666666,
+          "total_s": 20762.06266666667,
+          "travel_m": 13520.0,
+          "horizontal_s": 11266.666666666666,
+          "up_s": 0.0,
+          "down_s": 0.0,
+          "handling_s": 9495.395999999995,
+          "trips": 157,
+          "simulated_total_s": 20762.06266666667,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C011",
+            "SKU009": "C009",
+            "SKU008": "C008",
+            "SKU029": "C029",
+            "SKU018": "C018",
+            "SKU004": "C004"
+          }
+        },
+        {
+          "strategy": "Random",
+          "level": 2,
+          "stock_volume_m3": 0.08,
+          "turnover_factor": 0.75,
+          "receiving_s": 10380.267974844483,
+          "picking_s": 14828.668745155514,
+          "total_s": 25208.936719999998,
+          "travel_m": 16271.933853099898,
+          "horizontal_s": 13559.944877583257,
+          "up_s": 677.9052371965896,
+          "down_s": 564.9210309971578,
+          "handling_s": 10406.16557422301,
+          "trips": 157,
+          "simulated_total_s": 22832.52333333333,
+          "beta_adjusted": true,
+          "selected_cells": {
+            "SKU011": "C070",
+            "SKU009": "C001",
+            "SKU008": "C004",
+            "SKU029": "C071",
+            "SKU018": "C025",
+            "SKU004": "C079"
+          }
+        },
+        {
+          "strategy": "Near",
+          "level": 2,
+          "stock_volume_m3": 0.08,
+          "turnover_factor": 0.75,
+          "receiving_s": 10582.2764,
+          "picking_s": 11015.504533333336,
+          "total_s": 21597.780933333335,
+          "travel_m": 12766.0,
+          "horizontal_s": 10638.333333333332,
+          "up_s": 396.0,
+          "down_s": 330.0000000000001,
+          "handling_s": 10233.447599999998,
+          "trips": 157,
+          "simulated_total_s": 21597.780933333335,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C029",
+            "SKU009": "C019",
+            "SKU008": "C070",
+            "SKU029": "C119",
+            "SKU018": "C008",
+            "SKU004": "C010"
+          }
+        },
+        {
+          "strategy": "B",
+          "level": 2,
+          "stock_volume_m3": 0.08,
+          "turnover_factor": 0.75,
+          "receiving_s": 10551.750533333336,
+          "picking_s": 11180.091466666665,
+          "total_s": 21731.842,
+          "travel_m": 13024.0,
+          "horizontal_s": 10853.333333333338,
+          "up_s": 356.0,
+          "down_s": 296.6666666666667,
+          "handling_s": 10225.841999999995,
+          "trips": 157,
+          "simulated_total_s": 21731.842,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C110",
+            "SKU009": "C078",
+            "SKU008": "C029",
+            "SKU029": "C070",
+            "SKU018": "C008",
+            "SKU004": "C009"
+          }
+        },
+        {
+          "strategy": "C",
+          "level": 2,
+          "stock_volume_m3": 0.08,
+          "turnover_factor": 0.75,
+          "receiving_s": 10186.899466666666,
+          "picking_s": 10827.539333333336,
+          "total_s": 21014.438800000004,
+          "travel_m": 12548.0,
+          "horizontal_s": 10456.666666666662,
+          "up_s": 304.0,
+          "down_s": 253.3333333333333,
+          "handling_s": 10000.438800000002,
+          "trips": 157,
+          "simulated_total_s": 21014.438800000004,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C060",
+            "SKU009": "C079",
+            "SKU008": "C089",
+            "SKU029": "C019",
+            "SKU018": "C007",
+            "SKU004": "C008"
+          }
+        }
+      ],
+      "placements": {
+        "A": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C005"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C011"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C012"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C013"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C014"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C015"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C016"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C017"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C018"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C022"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C023"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C024"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C027"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C028"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C030"
+            }
+          ]
+        },
+        "Seq": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C005"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C011"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C012"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C013"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C014"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C015"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C016"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C017"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C018"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C022"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C023"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C024"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C027"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C028"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C030"
+            }
+          ]
+        },
+        "Random": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C047"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C085"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C072"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C083"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C057"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C093"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C094"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C114"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C115"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C056"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C106"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C034"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C071"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C081"
+            }
+          ]
+        },
+        "Near": {
+          "assignments": [
+            {
+              "sku": "SKU004",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU001",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C110"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C002"
+            }
+          ]
+        },
+        "B": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C110"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C037"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C007"
+            }
+          ]
+        },
+        "C": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C047"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C037"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C046"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "stock_volume_m3": 0.12,
+      "turnover_factor": 1.0,
+      "total_stock_m3": 0.694968,
+      "rows": [
+        {
+          "strategy": "A",
+          "level": 3,
+          "stock_volume_m3": 0.12,
+          "turnover_factor": 1.0,
+          "receiving_s": 8186.227466666667,
+          "picking_s": 13350.813333333334,
+          "total_s": 21537.040800000002,
+          "travel_m": 13878.0,
+          "horizontal_s": 11565.000000000002,
+          "up_s": 0.0,
+          "down_s": 0.0,
+          "handling_s": 9972.040799999999,
+          "trips": 162,
+          "simulated_total_s": 21537.040800000002,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C011",
+            "SKU009": "C009",
+            "SKU008": "C008",
+            "SKU029": "C029",
+            "SKU018": "C018",
+            "SKU004": "C004"
+          }
+        },
+        {
+          "strategy": "Seq",
+          "level": 3,
+          "stock_volume_m3": 0.12,
+          "turnover_factor": 1.0,
+          "receiving_s": 8186.227466666667,
+          "picking_s": 13350.813333333334,
+          "total_s": 21537.040800000002,
+          "travel_m": 13878.0,
+          "horizontal_s": 11565.000000000002,
+          "up_s": 0.0,
+          "down_s": 0.0,
+          "handling_s": 9972.040799999999,
+          "trips": 162,
+          "simulated_total_s": 21537.040800000002,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C011",
+            "SKU009": "C009",
+            "SKU008": "C008",
+            "SKU029": "C029",
+            "SKU018": "C018",
+            "SKU004": "C004"
+          }
+        },
+        {
+          "strategy": "Random",
+          "level": 3,
+          "stock_volume_m3": 0.12,
+          "turnover_factor": 1.0,
+          "receiving_s": 11702.44758100906,
+          "picking_s": 16570.62925232427,
+          "total_s": 28273.07683333333,
+          "travel_m": 18174.410354748863,
+          "horizontal_s": 15145.341962290731,
+          "up_s": 739.7803040680554,
+          "down_s": 616.4835867233795,
+          "handling_s": 11771.470980251188,
+          "trips": 162,
+          "simulated_total_s": 23848.161199999995,
+          "beta_adjusted": true,
+          "selected_cells": {
+            "SKU011": "C070",
+            "SKU009": "C001",
+            "SKU008": "C004",
+            "SKU029": "C071",
+            "SKU018": "C025",
+            "SKU004": "C079"
+          }
+        },
+        {
+          "strategy": "Near",
+          "level": 3,
+          "stock_volume_m3": 0.12,
+          "turnover_factor": 1.0,
+          "receiving_s": 11176.855333333333,
+          "picking_s": 11441.606133333336,
+          "total_s": 22618.461466666668,
+          "travel_m": 13270.0,
+          "horizontal_s": 11058.33333333333,
+          "up_s": 400.0,
+          "down_s": 333.3333333333335,
+          "handling_s": 10826.794799999996,
+          "trips": 162,
+          "simulated_total_s": 22618.461466666668,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C029",
+            "SKU009": "C019",
+            "SKU008": "C078",
+            "SKU029": "C119",
+            "SKU018": "C008",
+            "SKU004": "C010"
+          }
+        },
+        {
+          "strategy": "B",
+          "level": 3,
+          "stock_volume_m3": 0.12,
+          "turnover_factor": 1.0,
+          "receiving_s": 10655.018533333334,
+          "picking_s": 11194.034533333335,
+          "total_s": 21849.053066666667,
+          "travel_m": 12878.0,
+          "horizontal_s": 10731.666666666666,
+          "up_s": 348.0,
+          "down_s": 290.00000000000006,
+          "handling_s": 10479.386399999994,
+          "trips": 162,
+          "simulated_total_s": 21849.053066666667,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C100",
+            "SKU009": "C119",
+            "SKU008": "C078",
+            "SKU029": "C070",
+            "SKU018": "C007",
+            "SKU004": "C008"
+          }
+        },
+        {
+          "strategy": "C",
+          "level": 3,
+          "stock_volume_m3": 0.12,
+          "turnover_factor": 1.0,
+          "receiving_s": 10360.631066666665,
+          "picking_s": 11265.720000000001,
+          "total_s": 21626.351066666666,
+          "travel_m": 12968.0,
+          "horizontal_s": 10806.666666666673,
+          "up_s": 312.0,
+          "down_s": 259.9999999999999,
+          "handling_s": 10247.684399999996,
+          "trips": 162,
+          "simulated_total_s": 21626.351066666666,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C060",
+            "SKU009": "C049",
+            "SKU008": "C119",
+            "SKU029": "C019",
+            "SKU018": "C006",
+            "SKU004": "C007"
+          }
+        }
+      ],
+      "placements": {
+        "A": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C005"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C011"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C012"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C013"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C014"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C015"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C016"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C017"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C018"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C022"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C023"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C024"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C027"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C028"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C030"
+            }
+          ]
+        },
+        "Seq": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C005"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C011"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C012"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C013"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C014"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C015"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C016"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C017"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C018"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C022"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C023"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C024"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C027"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C028"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C030"
+            }
+          ]
+        },
+        "Random": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C047"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C085"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C072"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C083"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C057"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C093"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C094"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C114"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C115"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C056"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C106"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C034"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C071"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C081"
+            }
+          ]
+        },
+        "Near": {
+          "assignments": [
+            {
+              "sku": "SKU004",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU001",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C110"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C002"
+            }
+          ]
+        },
+        "B": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C110"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C037"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C047"
+            }
+          ]
+        },
+        "C": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C047"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C037"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C036"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "stock_volume_m3": 0.18,
+      "turnover_factor": 1.5,
+      "total_stock_m3": 1.052608,
+      "rows": [
+        {
+          "strategy": "A",
+          "level": 4,
+          "stock_volume_m3": 0.18,
+          "turnover_factor": 1.5,
+          "receiving_s": 9115.435866666667,
+          "picking_s": 14785.793466666664,
+          "total_s": 23901.22933333333,
+          "travel_m": 15130.0,
+          "horizontal_s": 12608.333333333332,
+          "up_s": 0.0,
+          "down_s": 0.0,
+          "handling_s": 11292.896000000004,
+          "trips": 182,
+          "simulated_total_s": 23901.22933333333,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C011",
+            "SKU009": "C009",
+            "SKU008": "C008",
+            "SKU029": "C029",
+            "SKU018": "C018",
+            "SKU004": "C004"
+          }
+        },
+        {
+          "strategy": "Seq",
+          "level": 4,
+          "stock_volume_m3": 0.18,
+          "turnover_factor": 1.5,
+          "receiving_s": 9115.435866666667,
+          "picking_s": 14785.793466666664,
+          "total_s": 23901.22933333333,
+          "travel_m": 15130.0,
+          "horizontal_s": 12608.333333333332,
+          "up_s": 0.0,
+          "down_s": 0.0,
+          "handling_s": 11292.896000000004,
+          "trips": 182,
+          "simulated_total_s": 23901.22933333333,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C011",
+            "SKU009": "C009",
+            "SKU008": "C008",
+            "SKU029": "C029",
+            "SKU018": "C018",
+            "SKU004": "C004"
+          }
+        },
+        {
+          "strategy": "Random",
+          "level": 4,
+          "stock_volume_m3": 0.18,
+          "turnover_factor": 1.5,
+          "receiving_s": 12215.033908545272,
+          "picking_s": 16877.522318121388,
+          "total_s": 29092.55622666666,
+          "travel_m": 18684.455150756567,
+          "horizontal_s": 15570.379292297148,
+          "up_s": 725.7776798444169,
+          "down_s": 604.8147332036807,
+          "handling_s": 12191.584521321438,
+          "trips": 182,
+          "simulated_total_s": 26936.895866666666,
+          "beta_adjusted": true,
+          "selected_cells": {
+            "SKU011": "C070",
+            "SKU009": "C001",
+            "SKU008": "C004",
+            "SKU029": "C071",
+            "SKU018": "C025",
+            "SKU004": "C079"
+          }
+        },
+        {
+          "strategy": "Near",
+          "level": 4,
+          "stock_volume_m3": 0.18,
+          "turnover_factor": 1.5,
+          "receiving_s": 11550.3112,
+          "picking_s": 13104.397466666667,
+          "total_s": 24654.708666666666,
+          "travel_m": 15040.0,
+          "horizontal_s": 12533.333333333347,
+          "up_s": 340.0,
+          "down_s": 283.3333333333334,
+          "handling_s": 11498.041999999994,
+          "trips": 182,
+          "simulated_total_s": 24654.708666666666,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C019",
+            "SKU009": "C119",
+            "SKU008": "C089",
+            "SKU029": "C038",
+            "SKU018": "C007",
+            "SKU004": "C006"
+          }
+        },
+        {
+          "strategy": "B",
+          "level": 4,
+          "stock_volume_m3": 0.18,
+          "turnover_factor": 1.5,
+          "receiving_s": 11371.6188,
+          "picking_s": 12822.282266666667,
+          "total_s": 24193.901066666665,
+          "travel_m": 14698.0,
+          "horizontal_s": 12248.333333333348,
+          "up_s": 364.0,
+          "down_s": 303.33333333333326,
+          "handling_s": 11278.234399999996,
+          "trips": 182,
+          "simulated_total_s": 24193.901066666665,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C060",
+            "SKU009": "C048",
+            "SKU008": "C037",
+            "SKU029": "C089",
+            "SKU018": "C007",
+            "SKU004": "C006"
+          }
+        },
+        {
+          "strategy": "C",
+          "level": 4,
+          "stock_volume_m3": 0.18,
+          "turnover_factor": 1.5,
+          "receiving_s": 10702.318133333332,
+          "picking_s": 12912.270133333332,
+          "total_s": 23614.588266666666,
+          "travel_m": 14242.0,
+          "horizontal_s": 11868.333333333345,
+          "up_s": 310.0,
+          "down_s": 258.3333333333332,
+          "handling_s": 11177.921599999998,
+          "trips": 182,
+          "simulated_total_s": 23614.588266666666,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C060",
+            "SKU009": "C049",
+            "SKU008": "C119",
+            "SKU029": "C019",
+            "SKU018": "C001",
+            "SKU004": "C006"
+          }
+        }
+      ],
+      "placements": {
+        "A": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C005"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C011"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C012"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C013"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C014"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C015"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C016"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C017"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C018"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C022"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C023"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C024"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C027"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C028"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C030"
+            }
+          ]
+        },
+        "Seq": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C005"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C011"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C012"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C013"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C014"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C015"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C016"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C017"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C018"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C022"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C023"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C024"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C027"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C028"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C030"
+            }
+          ]
+        },
+        "Random": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C047"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C085"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C072"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C083"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C057"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C093"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C094"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C114"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C115"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C056"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C106"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C034"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C071"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C081"
+            }
+          ]
+        },
+        "Near": {
+          "assignments": [
+            {
+              "sku": "SKU004",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU001",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C110"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C003"
+            }
+          ]
+        },
+        "B": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C037"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C047"
+            }
+          ]
+        },
+        "C": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C047"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C037"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C046"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 5,
+      "stock_volume_m3": 0.24,
+      "turnover_factor": 2.0,
+      "total_stock_m3": 1.414192,
+      "rows": [
+        {
+          "strategy": "A",
+          "level": 5,
+          "stock_volume_m3": 0.24,
+          "turnover_factor": 2.0,
+          "receiving_s": 9952.443866666668,
+          "picking_s": 16201.795866666667,
+          "total_s": 26154.239733333336,
+          "travel_m": 16456.0,
+          "horizontal_s": 13713.333333333334,
+          "up_s": 0.0,
+          "down_s": 0.0,
+          "handling_s": 12440.906400000003,
+          "trips": 202,
+          "simulated_total_s": 26154.239733333336,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C011",
+            "SKU009": "C009",
+            "SKU008": "C008",
+            "SKU029": "C029",
+            "SKU018": "C018",
+            "SKU004": "C004"
+          }
+        },
+        {
+          "strategy": "Seq",
+          "level": 5,
+          "stock_volume_m3": 0.24,
+          "turnover_factor": 2.0,
+          "receiving_s": 9952.443866666668,
+          "picking_s": 16201.795866666667,
+          "total_s": 26154.239733333336,
+          "travel_m": 16456.0,
+          "horizontal_s": 13713.333333333334,
+          "up_s": 0.0,
+          "down_s": 0.0,
+          "handling_s": 12440.906400000003,
+          "trips": 202,
+          "simulated_total_s": 26154.239733333336,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C011",
+            "SKU009": "C009",
+            "SKU008": "C008",
+            "SKU029": "C029",
+            "SKU018": "C018",
+            "SKU004": "C004"
+          }
+        },
+        {
+          "strategy": "Random",
+          "level": 5,
+          "stock_volume_m3": 0.24,
+          "turnover_factor": 2.0,
+          "receiving_s": 14167.492820220923,
+          "picking_s": 19048.391641112412,
+          "total_s": 33215.884461333335,
+          "travel_m": 21190.687750647783,
+          "horizontal_s": 17658.90645887316,
+          "up_s": 782.7455921558806,
+          "down_s": 652.287993463234,
+          "handling_s": 14121.944416841092,
+          "trips": 202,
+          "simulated_total_s": 29365.086533333328,
+          "beta_adjusted": true,
+          "selected_cells": {
+            "SKU011": "C070",
+            "SKU009": "C001",
+            "SKU008": "C004",
+            "SKU029": "C071",
+            "SKU018": "C025",
+            "SKU004": "C079"
+          }
+        },
+        {
+          "strategy": "Near",
+          "level": 5,
+          "stock_volume_m3": 0.24,
+          "turnover_factor": 2.0,
+          "receiving_s": 11590.4976,
+          "picking_s": 14537.156000000004,
+          "total_s": 26127.653600000005,
+          "travel_m": 15788.0,
+          "horizontal_s": 13156.666666666688,
+          "up_s": 370.0,
+          "down_s": 308.3333333333334,
+          "handling_s": 12292.653599999996,
+          "trips": 202,
+          "simulated_total_s": 26127.653600000005,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C110",
+            "SKU009": "C119",
+            "SKU008": "C038",
+            "SKU029": "C079",
+            "SKU018": "C001",
+            "SKU004": "C006"
+          }
+        },
+        {
+          "strategy": "B",
+          "level": 5,
+          "stock_volume_m3": 0.24,
+          "turnover_factor": 2.0,
+          "receiving_s": 12006.3572,
+          "picking_s": 13942.615466666668,
+          "total_s": 25948.97266666667,
+          "travel_m": 15716.0,
+          "horizontal_s": 13096.666666666695,
+          "up_s": 414.0,
+          "down_s": 345.0000000000001,
+          "handling_s": 12093.305999999993,
+          "trips": 202,
+          "simulated_total_s": 25948.97266666667,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C100",
+            "SKU009": "C048",
+            "SKU008": "C037",
+            "SKU029": "C119",
+            "SKU018": "C046",
+            "SKU004": "C006"
+          }
+        },
+        {
+          "strategy": "C",
+          "level": 5,
+          "stock_volume_m3": 0.24,
+          "turnover_factor": 2.0,
+          "receiving_s": 11315.718133333332,
+          "picking_s": 14276.353599999999,
+          "total_s": 25592.07173333333,
+          "travel_m": 15436.0,
+          "horizontal_s": 12863.33333333335,
+          "up_s": 360.0,
+          "down_s": 299.99999999999994,
+          "handling_s": 12068.738399999997,
+          "trips": 202,
+          "simulated_total_s": 25592.07173333333,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C060",
+            "SKU009": "C049",
+            "SKU008": "C078",
+            "SKU029": "C088",
+            "SKU018": "C001",
+            "SKU004": "C006"
+          }
+        }
+      ],
+      "placements": {
+        "A": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C005"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C011"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C012"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C013"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C014"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C015"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C016"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C017"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C018"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C022"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C023"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C024"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C027"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C028"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C030"
+            }
+          ]
+        },
+        "Seq": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C005"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C011"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C012"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C013"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C014"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C015"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C016"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C017"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C018"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C022"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C023"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C024"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C027"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C028"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C030"
+            }
+          ]
+        },
+        "Random": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C047"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C085"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C072"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C083"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C057"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C093"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C094"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C114"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C115"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C056"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C106"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C034"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C071"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C081"
+            }
+          ]
+        },
+        "Near": {
+          "assignments": [
+            {
+              "sku": "SKU004",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU001",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C110"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C003"
+            }
+          ]
+        },
+        "B": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C037"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C047"
+            }
+          ]
+        },
+        "C": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C047"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C037"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C088"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C046"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 6,
+      "stock_volume_m3": 0.3,
+      "turnover_factor": 2.5,
+      "total_stock_m3": 1.7539120000000001,
+      "rows": [
+        {
+          "strategy": "A",
+          "level": 6,
+          "stock_volume_m3": 0.3,
+          "turnover_factor": 2.5,
+          "receiving_s": 10789.451866666668,
+          "picking_s": 17102.1316,
+          "total_s": 27891.58346666667,
+          "travel_m": 17180.0,
+          "horizontal_s": 14316.66666666667,
+          "up_s": 0.0,
+          "down_s": 0.0,
+          "handling_s": 13574.916800000003,
+          "trips": 217,
+          "simulated_total_s": 27891.58346666667,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C011",
+            "SKU009": "C009",
+            "SKU008": "C008",
+            "SKU029": "C029",
+            "SKU018": "C018",
+            "SKU004": "C004"
+          }
+        },
+        {
+          "strategy": "Seq",
+          "level": 6,
+          "stock_volume_m3": 0.3,
+          "turnover_factor": 2.5,
+          "receiving_s": 10789.451866666668,
+          "picking_s": 17102.1316,
+          "total_s": 27891.58346666667,
+          "travel_m": 17180.0,
+          "horizontal_s": 14316.66666666667,
+          "up_s": 0.0,
+          "down_s": 0.0,
+          "handling_s": 13574.916800000003,
+          "trips": 217,
+          "simulated_total_s": 27891.58346666667,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C011",
+            "SKU009": "C009",
+            "SKU008": "C008",
+            "SKU029": "C029",
+            "SKU018": "C018",
+            "SKU004": "C004"
+          }
+        },
+        {
+          "strategy": "Random",
+          "level": 6,
+          "stock_volume_m3": 0.3,
+          "turnover_factor": 2.5,
+          "receiving_s": 14722.137165176984,
+          "picking_s": 19026.678829489687,
+          "total_s": 33748.81599466667,
+          "travel_m": 21294.439727997487,
+          "horizontal_s": 17745.366439997913,
+          "up_s": 741.4588050605948,
+          "down_s": 617.8823375504959,
+          "handling_s": 14644.108412057692,
+          "trips": 217,
+          "simulated_total_s": 31497.610533333333,
+          "beta_adjusted": true,
+          "selected_cells": {
+            "SKU011": "C070",
+            "SKU009": "C001",
+            "SKU008": "C004",
+            "SKU029": "C071",
+            "SKU018": "C025",
+            "SKU004": "C079"
+          }
+        },
+        {
+          "strategy": "Near",
+          "level": 6,
+          "stock_volume_m3": 0.3,
+          "turnover_factor": 2.5,
+          "receiving_s": 12148.656933333334,
+          "picking_s": 15590.801733333336,
+          "total_s": 27739.45866666667,
+          "travel_m": 16636.0,
+          "horizontal_s": 13863.333333333354,
+          "up_s": 400.0,
+          "down_s": 333.3333333333332,
+          "handling_s": 13142.792000000007,
+          "trips": 217,
+          "simulated_total_s": 27739.45866666667,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C019",
+            "SKU009": "C089",
+            "SKU008": "C080",
+            "SKU029": "C039",
+            "SKU018": "C001",
+            "SKU004": "C006"
+          }
+        },
+        {
+          "strategy": "B",
+          "level": 6,
+          "stock_volume_m3": 0.3,
+          "turnover_factor": 2.5,
+          "receiving_s": 12029.090533333334,
+          "picking_s": 15214.980266666667,
+          "total_s": 27244.0708,
+          "travel_m": 16356.0,
+          "horizontal_s": 13630.000000000016,
+          "up_s": 354.0,
+          "down_s": 295.00000000000006,
+          "handling_s": 12965.070799999998,
+          "trips": 217,
+          "simulated_total_s": 27244.0708,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C029",
+            "SKU009": "C078",
+            "SKU008": "C037",
+            "SKU029": "C048",
+            "SKU018": "C001",
+            "SKU004": "C006"
+          }
+        },
+        {
+          "strategy": "C",
+          "level": 6,
+          "stock_volume_m3": 0.3,
+          "turnover_factor": 2.5,
+          "receiving_s": 12082.692133333334,
+          "picking_s": 15091.097866666667,
+          "total_s": 27173.79,
+          "travel_m": 16192.0,
+          "horizontal_s": 13493.333333333352,
+          "up_s": 374.0,
+          "down_s": 311.6666666666667,
+          "handling_s": 12994.790000000008,
+          "trips": 217,
+          "simulated_total_s": 27173.79,
+          "beta_adjusted": false,
+          "selected_cells": {
+            "SKU011": "C060",
+            "SKU009": "C038",
+            "SKU008": "C037",
+            "SKU029": "C088",
+            "SKU018": "C001",
+            "SKU004": "C006"
+          }
+        }
+      ],
+      "placements": {
+        "A": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C005"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C011"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C012"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C013"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C014"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C015"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C016"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C017"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C018"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C022"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C023"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C024"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C027"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C028"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C030"
+            }
+          ]
+        },
+        "Seq": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C005"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C011"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C012"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C013"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C014"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C015"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C016"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C017"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C018"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C022"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C023"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C024"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C027"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C028"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C030"
+            }
+          ]
+        },
+        "Random": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C047"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C026"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C085"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C072"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C004"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C083"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C021"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C057"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C093"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C094"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C025"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C114"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C115"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C056"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C106"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C034"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C071"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C081"
+            }
+          ]
+        },
+        "Near": {
+          "assignments": [
+            {
+              "sku": "SKU004",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU001",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C019"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C100"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C110"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C003"
+            }
+          ]
+        },
+        "B": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C046"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C037"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C003"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C047"
+            }
+          ]
+        },
+        "C": {
+          "assignments": [
+            {
+              "sku": "SKU001",
+              "cell_id": "C030"
+            },
+            {
+              "sku": "SKU002",
+              "cell_id": "C010"
+            },
+            {
+              "sku": "SKU003",
+              "cell_id": "C009"
+            },
+            {
+              "sku": "SKU004",
+              "cell_id": "C006"
+            },
+            {
+              "sku": "SKU005",
+              "cell_id": "C050"
+            },
+            {
+              "sku": "SKU006",
+              "cell_id": "C041"
+            },
+            {
+              "sku": "SKU007",
+              "cell_id": "C119"
+            },
+            {
+              "sku": "SKU008",
+              "cell_id": "C037"
+            },
+            {
+              "sku": "SKU009",
+              "cell_id": "C038"
+            },
+            {
+              "sku": "SKU010",
+              "cell_id": "C039"
+            },
+            {
+              "sku": "SKU011",
+              "cell_id": "C060"
+            },
+            {
+              "sku": "SKU012",
+              "cell_id": "C002"
+            },
+            {
+              "sku": "SKU013",
+              "cell_id": "C048"
+            },
+            {
+              "sku": "SKU014",
+              "cell_id": "C020"
+            },
+            {
+              "sku": "SKU015",
+              "cell_id": "C120"
+            },
+            {
+              "sku": "SKU016",
+              "cell_id": "C089"
+            },
+            {
+              "sku": "SKU017",
+              "cell_id": "C007"
+            },
+            {
+              "sku": "SKU018",
+              "cell_id": "C001"
+            },
+            {
+              "sku": "SKU019",
+              "cell_id": "C049"
+            },
+            {
+              "sku": "SKU020",
+              "cell_id": "C079"
+            },
+            {
+              "sku": "SKU021",
+              "cell_id": "C008"
+            },
+            {
+              "sku": "SKU022",
+              "cell_id": "C070"
+            },
+            {
+              "sku": "SKU023",
+              "cell_id": "C047"
+            },
+            {
+              "sku": "SKU024",
+              "cell_id": "C040"
+            },
+            {
+              "sku": "SKU025",
+              "cell_id": "C090"
+            },
+            {
+              "sku": "SKU026",
+              "cell_id": "C029"
+            },
+            {
+              "sku": "SKU027",
+              "cell_id": "C080"
+            },
+            {
+              "sku": "SKU028",
+              "cell_id": "C078"
+            },
+            {
+              "sku": "SKU029",
+              "cell_id": "C088"
+            },
+            {
+              "sku": "SKU030",
+              "cell_id": "C046"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "strategies": [
+    "A",
+    "Seq",
+    "Random",
+    "Near",
+    "B",
+    "C"
+  ]
+}

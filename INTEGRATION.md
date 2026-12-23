@@ -1,67 +1,34 @@
-# Контракт интеграции и запуск
+# Дополнение к контракту
 
-Б1 владеет данными, прогнозами B/C и размещением. Б2 строит матрицу графа, оценивает A/B/C, экспортирует результаты и предоставляет GUI. JSON — UTF-8; timestamp — ISO 8601 в UTC; единицы — метры, килограммы, секунды; размерности — `[длина, ширина, высота]`.
+receiving_nodes и dispatch_nodes — непустые списки разных существующих узлов. В демонстрационной геометрии по два порта каждого типа. receiving_node и dispatch_node остаются первыми портами для совместимости со старой схемой. Если список отсутствует, используется одиночный порт. Входы и выходы не пересекаются.
 
-## Входные файлы
+Поле port_id в событии необязательно. При указании ограничивает рейсы события соответствующим портом. При отсутствии выбирается кратчайший доступный замкнутый рейс по каждому грузу. В routes добавлен фактически выбранный port_id. Матрица стоимости размещения использует свободный выбор ближайшего входа и выхода. Для набора с заранее фиксированными портами прогнозная стоимость назначения остаётся приближением и не учитывает распределение событий по портам.
 
-| Файл | Контракт |
-| --- | --- |
-| `data/warehouse.json` | `nodes[{id,x,y}]`, `edges[{u,v,length_m}]`, `cells[{id,node_id,max_mass_kg,size_m,access_factor}]`, `receiving_node`, `dispatch_node`, `speed_m_s` |
-| `data/products.json` | `products[{sku,name,unit_mass_kg,unit_size_m,max_stock,pick_s,put_s}]` |
-| `data/orders.json` | `orders[{id,timestamp,items:[{sku,qty}]}]`, `receipts[{id,timestamp,sku,qty}]` |
-| `data/placement.json` | `assignments[{sku,cell_id}]` — исходная стратегия A |
-| `run/travel_matrix.json` | `node_ids`, квадратные `distance_m` и `travel_s`; `null` означает недостижимость; файл строит Б2 |
+# Уточнение ТЗ и форматы обмена
 
-Б1 проверяет уникальность SKU, узлов, ячеек и событий, ссылки, размеры и параметры хранения, количества, даты, UTC и матрицу путей. Каждому SKU соответствует ровно одна ячейка; ячейка не может быть назначена двум SKU. Проверяются масса и объём максимального запаса, габариты, а также достижимость от приёмки и выдачи.
+## Границы и приёмка
 
-## Прогноз и размещение
+Сохраняются CLI, GUI и обмен JSON/CSV. К существующей модели добавлены ярусы, расчёт доступа, пополнение и сравнение способов назначения. Учебные параметры приведены в README. Отдельные эксперименты с двумя машинами и деревьями не меняют основной критерий.
 
-История спроса — число заказов, содержащих SKU, не количество единиц. B использует эти частоты за предыдущие семь дней. C — одна общая `MLPRegressor` для всех SKU: 28 суточных значений на входе, 32 нейрона в скрытом слое, сумма частот SKU за следующие 7 дней на выходе. Используется seed `42`; отрицательные прогнозы ограничиваются нулём. Окна разделяются по времени, и для каждого периода обучение, средние количества и прошлый спрос используют только события до `period_start`.
+|Проверяемое условие|Где проверить|
+|---|---|
+|Ярусы над общим узлом, 120 разных координат|data/warehouse.json, тесты bounds и axonometry|
+|Вертикаль, груз, несколько рейсов|tests/test_spatial.py, access и routes в results.json|
+|Баланс без дефицита и переполнения|stock с отдельным срезом на каждую неделю|
+|Равные входы для 6 стратегий|run/summary.csv, по шесть строк на дату|
+|Назначение и точный обход|тесты перебора, route_comparison только для A|
+|Использование прошлого при прогнозе|placement_engine/history.py, history.csv|
+|Параллельная работа и блокировки|schedules в results.json, test_locks_and_deadlines|
+|Воспроизведение|python experiment.py и python -m pytest -q|
 
-Для каждой пары SKU–ячейка минимизируется:
+## Контракт
 
-```text
-c_ij = f_i * t_out_ij + r_i * t_in_ij
-```
+UTF-8. Все даты начала периодов YYYY-MM-DD. Интервалы в UTC от начала включительно до начала следующей недели исключительно. Идентификаторы строковые, числовые величины в метрах, секундах, килограммах и коробках. Деление времени на 3600 выполняется только для представления в часах.
 
-`f_i` — прогноз B или C; `r_i` — число поступлений за предыдущие семь дней. Время рейса включает движение туда-обратно по матрице Б2 и обработку средней партии с `access_factor`. Среднее количество берётся по прошлым событиям; если наблюдений нет — 1. Недопустимые или недостижимые пары запрещены; полное назначение решает `scipy.optimize.linear_sum_assignment`. Геометрическая укладка и перемещение уже размещённых запасов не моделируются.
+- data/warehouse.json хранит nodes (id, x, y), edges (u, v, length_m), receiving_node, dispatch_node, speed_m_s, cells. Каждая ячейка имеет id, node_id, size_m из трёх размеров, max_mass_kg и access_factor. Пространственная версия добавляет x, y, z основания, level с единицы, building и equipment. Старые примеры без этих блоков работают в плоском режиме с тремя стратегиями. В стандартном CLI 30–60 позиций считаются по уникальным обслуживающим узлам.
+- data/products.json содержит products с sku, name, unit_mass_kg, unit_size_m, max_stock, pick_s и put_s. Для пространственного сравнения обязателен initial_stock. Каждая запись data/orders.json в orders содержит id, timestamp и items из sku и qty. В receipts поля id, timestamp, sku и qty. Партии положительные целочисленные. При одинаковом времени поступление учитывается первым.
+- data/placement.json и недельные placement.json содержат assignments из sku и cell_id. Каждый SKU встречается один раз, повторы ячеек запрещены. Матрица run/travel_matrix.json хранит порядок node_ids и квадратные distance_m и travel_s. Недостижимость кодируется null. vertical_s для пространственного варианта задаёт сумму подъёма и спуска по ID ячейки. Источник высоты для модели — warehouse.json.
+- run/YYYY-MM-DD/B и C содержат forecast.json со списком forecast из sku, expected_picks, period_start и period_end, а также placement.json. В C дополнительно сохраняется mlp_model.joblib. Оцениваются только папки с полными результатами обеих стратегий. После изменения исходных данных важно пересоздать все недельные файлы во избежание смешивания версий.
+- В run/results.json список results соответствует summary.csv. total_s = receiving_s + picking_s = horizontal_s + up_s + down_s + handling_s. trips включает поставки и отбор. improvement_percent = 100 × (A − T) / A в пределах недели, при нуле базы отсутствует. runtime_ms измеряет этап оценки варианта, без полного обучения. routes хранит рейсы отбора, visit_order и path_nodes, time_s только для движения, total_s с работой. placements содержит дополнительные раскладки и A. access задаёт время для одной коробки первого SKU. stock содержит opening, received, issued, closing, closing_m3. В schedules даны elapsed_s, completed_2h, completed_8h и utilization в долях.
+- run/history.csv содержит состав трёх хронологических частей (дни, заказы, поступления, окна), число SKU, validation_mae и тестовые MAE для B, C, RF, GB. Файлы operation_time.png, forecast_mae.png и history.png отображают разные показатели. Сводка run/report.md рассчитана на стандартные данные.
 
-Выходы каждого периода:
-
-```text
-run/<YYYY-MM-DD>/B/forecast.json
-run/<YYYY-MM-DD>/B/placement.json
-run/<YYYY-MM-DD>/C/forecast.json
-run/<YYYY-MM-DD>/C/placement.json
-run/<YYYY-MM-DD>/C/mlp_model.joblib
-```
-
-`forecast.json` содержит по одной записи на каждый SKU: `forecast[{sku,expected_picks,period_start,period_end}]`. Период — `[period_start, period_end)` ровно 7 суток. Модель C сохраняется отдельно для каждого периода, чтобы её обучающие данные соответствовали прогнозу.
-
-## Полный запуск из корня репозитория
-
-Демонстрационные данные воспроизводимы (30 SKU, 40 ячеек, 305 дней, seed 42). Генератор **перезаписывает** четыре файла в `data/`; старый малый регрессионный набор хранится в `tests/fixtures/data/`.
-
-```powershell
-python tools/generate_synthetic_data.py --out data
-python -m warehouse_eval matrix --data data --out run/travel_matrix.json
-```
-
-Затем для каждой контрольной недели:
-
-```powershell
-python -m placement_engine --data data --matrix run/travel_matrix.json --period-start 2026-10-05 --out run
-python -m placement_engine --data data --matrix run/travel_matrix.json --period-start 2026-10-12 --out run
-python -m placement_engine --data data --matrix run/travel_matrix.json --period-start 2026-10-19 --out run
-python -m placement_engine --data data --matrix run/travel_matrix.json --period-start 2026-10-26 --out run
-python -m warehouse_eval evaluate --data data --run run
-python main.py
-```
-
-GUI по кнопке «Прогноз и размещение» создаёт матрицу и B/C для выбранной недели. После подготовки всех контрольных периодов кнопка «Сравнить A/B/C» экспортирует общие результаты. Для автономной проверки: `python -m pytest -q`; для зависимостей GUI: `python check_environment.py`.
-
-## Результаты Б2
-
-`run/results.json`, `run/summary.csv`, `run/operation_time.png`, `run/forecast_mae.png`. `results[]` содержит `strategy`, `period`, `receiving_s`, `picking_s`, `travel_m`, `total_s`, `runtime_ms`, `MAE`, `improvement_percent`; `routes[]` — `order_id`, `strategy`, `period`, `visit_order`, `path_nodes`, `length_m`, `time_s`. В A MAE равен `null`; эффект к A не определён (`null`), если время A равно нулю, и может быть отрицательным. MAE измеряет абсолютную ошибку числа заказов с SKU. `runtime_ms` не включает обучение или назначение.
-
-В `run/` находятся результаты эксперимента; этот каталог исключён `.gitignore`. Синтетический опыт демонстрирует контракт и воспроизводимый расчёт, но не заменяет эксперимент на реальных складских данных.

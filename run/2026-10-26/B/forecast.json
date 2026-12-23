@@ -2,7 +2,7 @@
   "forecast": [
     {
       "sku": "SKU001",
-      "expected_picks": 11,
+      "expected_picks": 10,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
@@ -14,79 +14,79 @@
     },
     {
       "sku": "SKU003",
-      "expected_picks": 17,
+      "expected_picks": 23,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
       "sku": "SKU004",
-      "expected_picks": 24,
+      "expected_picks": 22,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
       "sku": "SKU005",
-      "expected_picks": 30,
+      "expected_picks": 21,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
       "sku": "SKU006",
-      "expected_picks": 7,
-      "period_start": "2026-10-26",
-      "period_end": "2026-11-02"
-    },
-    {
-      "sku": "SKU007",
       "expected_picks": 3,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
-      "sku": "SKU008",
-      "expected_picks": 15,
-      "period_start": "2026-10-26",
-      "period_end": "2026-11-02"
-    },
-    {
-      "sku": "SKU009",
-      "expected_picks": 4,
-      "period_start": "2026-10-26",
-      "period_end": "2026-11-02"
-    },
-    {
-      "sku": "SKU010",
+      "sku": "SKU007",
       "expected_picks": 5,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
-      "sku": "SKU011",
-      "expected_picks": 6,
+      "sku": "SKU008",
+      "expected_picks": 10,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
-      "sku": "SKU012",
-      "expected_picks": 6,
+      "sku": "SKU009",
+      "expected_picks": 3,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
-      "sku": "SKU013",
-      "expected_picks": 12,
-      "period_start": "2026-10-26",
-      "period_end": "2026-11-02"
-    },
-    {
-      "sku": "SKU014",
+      "sku": "SKU010",
       "expected_picks": 4,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
+      "sku": "SKU011",
+      "expected_picks": 5,
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-02"
+    },
+    {
+      "sku": "SKU012",
+      "expected_picks": 5,
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-02"
+    },
+    {
+      "sku": "SKU013",
+      "expected_picks": 10,
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-02"
+    },
+    {
+      "sku": "SKU014",
+      "expected_picks": 3,
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-02"
+    },
+    {
       "sku": "SKU015",
-      "expected_picks": 9,
+      "expected_picks": 10,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
@@ -104,25 +104,25 @@
     },
     {
       "sku": "SKU018",
-      "expected_picks": 7,
-      "period_start": "2026-10-26",
-      "period_end": "2026-11-02"
-    },
-    {
-      "sku": "SKU019",
       "expected_picks": 8,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
+      "sku": "SKU019",
+      "expected_picks": 5,
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-02"
+    },
+    {
       "sku": "SKU020",
-      "expected_picks": 4,
+      "expected_picks": 6,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
       "sku": "SKU021",
-      "expected_picks": 5,
+      "expected_picks": 3,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
@@ -134,49 +134,49 @@
     },
     {
       "sku": "SKU023",
-      "expected_picks": 3,
+      "expected_picks": 4,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
       "sku": "SKU024",
-      "expected_picks": 9,
-      "period_start": "2026-10-26",
-      "period_end": "2026-11-02"
-    },
-    {
-      "sku": "SKU025",
-      "expected_picks": 12,
-      "period_start": "2026-10-26",
-      "period_end": "2026-11-02"
-    },
-    {
-      "sku": "SKU026",
-      "expected_picks": 12,
-      "period_start": "2026-10-26",
-      "period_end": "2026-11-02"
-    },
-    {
-      "sku": "SKU027",
-      "expected_picks": 6,
-      "period_start": "2026-10-26",
-      "period_end": "2026-11-02"
-    },
-    {
-      "sku": "SKU028",
       "expected_picks": 8,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
+      "sku": "SKU025",
+      "expected_picks": 5,
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-02"
+    },
+    {
+      "sku": "SKU026",
+      "expected_picks": 7,
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-02"
+    },
+    {
+      "sku": "SKU027",
+      "expected_picks": 9,
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-02"
+    },
+    {
+      "sku": "SKU028",
+      "expected_picks": 4,
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-02"
+    },
+    {
       "sku": "SKU029",
-      "expected_picks": 12,
+      "expected_picks": 11,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     },
     {
       "sku": "SKU030",
-      "expected_picks": 3,
+      "expected_picks": 5,
       "period_start": "2026-10-26",
       "period_end": "2026-11-02"
     }

@@ -27,8 +27,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Матрица записана: {args.out} ({len(result['node_ids'])} узлов)")
         else:
             result = evaluate(args.data, args.run)
-            export(result, args.run)
-            print(f"Оценено {len(result['results']) // 3} недель; результаты: {args.run / 'results.json'}, {args.run / 'summary.csv'}")
+            export(result, args.run, args.data)
+            print(f"Оценено {len(result['route_comparison'])} недель; результаты: {args.run / 'results.json'}, {args.run / 'summary.csv'}")
     except (OSError, ValueError, KeyError, TypeError, RouteError) as exc:
         print(f"Ошибка: {exc}", file=sys.stderr)
         return 1

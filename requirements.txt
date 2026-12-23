@@ -1,9 +1,9 @@
-# Runtime dependencies for Brigade 1 (Python 3.12)
+# Forecasting and placement (Python 3.12)
 numpy>=1.26,<3.0
 scipy>=1.11,<2.0
 scikit-learn>=1.4,<2.0
 joblib>=1.3,<2.0
 
-# Shared Brigade 2 GUI and plot exports
+# GUI and plot exports
 PySide6>=6.6,<7.0
 matplotlib>=3.8,<4.0

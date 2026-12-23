@@ -14,6 +14,8 @@ from PySide6.QtWidgets import (
 )
 
 from warehouse_eval.comparison import evaluate, export, read_json
+from warehouse_eval.graph import ports
+from warehouse_eval.analysis import draw as draw_analysis
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +32,7 @@ class EvaluationWorker(QThread):
     def run(self):
         try:
             result = evaluate(self.data_dir, self.run_dir)
-            export(result, self.run_dir)
+            export(result, self.run_dir, self.data_dir)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             self.failed.emit(str(exc))
         else:
@@ -75,7 +77,7 @@ class WarehouseWindow(QMainWindow):
         self.data_button = QPushButton("Входные данные…")
         self.run_button = QPushButton("Каталог запусков…")
         self.external_button = QPushButton("Прогноз и размещение")
-        self.evaluate_button = QPushButton("Сравнить A/B/C")
+        self.evaluate_button = QPushButton("Сравнить стратегии")
         self.period = QDateEdit(QDate(2026, 10, 5))
         self.period.setCalendarPopup(True)
         self.period.setDisplayFormat("yyyy-MM-dd")
@@ -100,6 +102,7 @@ class WarehouseWindow(QMainWindow):
         self.run_button.clicked.connect(self.choose_run)
         self.external_button.clicked.connect(self.start_external)
         self.evaluate_button.clicked.connect(self.start_evaluation)
+        self.period.dateChanged.connect(self.load_forecasts)
         self.route_choice.currentIndexChanged.connect(self.draw_warehouse)
         self.setStyleSheet("""
             QMainWindow, QWidget { background: #f5f7fb; color: #17243b; font-size: 13px; }
@@ -122,7 +125,17 @@ class WarehouseWindow(QMainWindow):
         selector = QHBoxLayout()
         selector.addWidget(QLabel("Маршрут заказа:"))
         self.route_choice = QComboBox()
+        self.route_choice.setMinimumContentsLength(29)
+        self.route_choice.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         selector.addWidget(self.route_choice)
+        self.view = QComboBox()
+        self.view.addItems(["План","Аксонометрия"])
+        self.cell_choice = QComboBox()
+        selector.addWidget(self.view)
+        selector.addWidget(QLabel("Ячейка"))
+        selector.addWidget(self.cell_choice)
+        self.view.currentIndexChanged.connect(self.draw_warehouse)
+        self.cell_choice.currentIndexChanged.connect(self.draw_warehouse)
         selector.addStretch()
         warehouse_layout.addLayout(selector)
         self.warehouse_chart = FigureCanvasQTAgg(Figure(figsize=(8, 5)))
@@ -137,6 +150,10 @@ class WarehouseWindow(QMainWindow):
         products_layout.addWidget(QLabel("Заказы"))
         self.orders_table = table(["Заказ", "Дата UTC", "Позиции"])
         products_layout.addWidget(self.orders_table)
+        self.stock_table = table(["SKU", "В начале, шт.", "Поступило", "Выдано", "Осталось", "Объём, м³"])
+        products_layout.addWidget(QLabel("Остатки за выбранную неделю после сравнения"))
+        products_layout.addWidget(self.stock_table)
+        self.stock_table.hide()
         self.tabs.addTab(products_page, "Товары и заказы")
 
         forecasts_page = QWidget()
@@ -150,11 +167,48 @@ class WarehouseWindow(QMainWindow):
         comparison_page = QWidget()
         comparison_layout = QVBoxLayout(comparison_page)
         self.results_table = table(["Неделя", "Стратегия", "Приёмка, с", "Отбор, с",
-                                    "Всего, с", "Путь, м", "MAE", "Эффект, %", "Расчёт, мс"])
+                                    "Всего, с", "Путь, м", "MAE", "Эффект, %", "Оценка, мс","Ход, с","Вверх, с","Вниз, с","Обработка, с","Рейсы"])
+        self.metrics = QLabel()
+        comparison_layout.addWidget(self.metrics)
         comparison_layout.addWidget(self.results_table)
         self.comparison_chart = FigureCanvasQTAgg(Figure(figsize=(8, 4)))
         comparison_layout.addWidget(self.comparison_chart)
         self.tabs.addTab(comparison_page, "Сравнение")
+        analysis_page = QWidget()
+        analysis_layout = QVBoxLayout(analysis_page)
+        selection = QHBoxLayout()
+        self.sku_choice = QComboBox()
+        self.analysis_kind = QComboBox()
+        self.analysis_kind.addItems(["Частота потребления", "Объём и время", "Малая партия в ячейке", "Целевая функция по неделям", "Рост объёма запаса"])
+        selection.addWidget(QLabel("Товар"))
+        selection.addWidget(self.sku_choice)
+        selection.addWidget(self.analysis_kind)
+        selection.addStretch()
+        analysis_layout.addLayout(selection)
+        self.analysis_chart = FigureCanvasQTAgg(Figure(figsize=(9,5)))
+        analysis_layout.addWidget(self.analysis_chart)
+        self.analysis_note = QLabel()
+        self.analysis_note.setWordWrap(True)
+        analysis_layout.addWidget(self.analysis_note)
+        self.tabs.addTab(analysis_page, "Спрос и модель")
+        self.sku_choice.currentTextChanged.connect(self.draw_analysis)
+        self.sku_choice.currentTextChanged.connect(self.load_forecasts)
+        self.analysis_kind.currentIndexChanged.connect(self.draw_analysis)
+        self.period.dateChanged.connect(self.draw_analysis)
+
+    def draw_analysis(self, *_):
+        if self.warehouse is None or not self.sku_choice.currentText():
+            return
+        from datetime import date
+        try:
+            note = draw_analysis(self.analysis_chart.figure,self.analysis_kind.currentIndex(),
+                self.warehouse,read_json(self.data_dir/"products.json"),
+                read_json(self.data_dir/"orders.json"),self.run_dir,self.sku_choice.currentText(),
+                date.fromisoformat(self.period.date().toString("yyyy-MM-dd")))
+            self.analysis_note.setText(note)
+            self.analysis_chart.draw()
+        except (OSError,ValueError,KeyError,TypeError) as exc:
+            self.analysis_note.setText(f"Нет данных для графика: {exc}")
 
     def choose_data(self):
         selected = QFileDialog.getExistingDirectory(self, "Каталог входных данных", str(self.data_dir))
@@ -172,8 +226,27 @@ class WarehouseWindow(QMainWindow):
         self.location.setText(f"Данные: {self.data_dir}     Запуски: {self.run_dir}")
         try:
             self.warehouse = read_json(self.data_dir / "warehouse.json")
+            self.route_choice.blockSignals(True)
+            self.route_choice.clear()
+            self.route_choice.blockSignals(False)
+            self.cell_choice.blockSignals(True)
+            self.cell_choice.clear()
+            self.cell_choice.addItems([c["id"] for c in self.warehouse["cells"]])
+            self.cell_choice.blockSignals(False)
+            self.view.setCurrentIndex(0)
+            self.view.setEnabled("building" in self.warehouse)
+            self.result = {}
+            self.metrics.clear()
+            self.results_table.setRowCount(0)
+            self.comparison_chart.figure.clear()
+            self.comparison_chart.draw()
             products = read_json(self.data_dir / "products.json")
             orders = read_json(self.data_dir / "orders.json")
+            self.sku_choice.blockSignals(True)
+            self.sku_choice.clear()
+            self.sku_choice.addItems([p["sku"] for p in products["products"]])
+            self.sku_choice.blockSignals(False)
+            self.draw_analysis()
             fill(self.products_table, [[p["sku"], p["name"], p["unit_mass_kg"], p["pick_s"], p["put_s"]]
                                        for p in products["products"]])
             fill(self.orders_table, [[o["id"], o["timestamp"],
@@ -201,18 +274,27 @@ class WarehouseWindow(QMainWindow):
         fig = self.forecast_chart.figure
         fig.clear()
         ax = fig.add_subplot(111)
-        if rows:
-            latest = rows[-1][0]
-            values = {(r[1], r[2]): r[4] for r in rows if r[0] == latest}
+        selected = self.period.date().toString("yyyy-MM-dd")
+        stock = (getattr(self, "result", None) or {}).get("stock", {}).get(selected, {})
+        self.stock_table.setVisible(bool(stock))
+        fill(self.stock_table, [[sku, s["opening"], s["received"], s["issued"],
+                                 s["closing"], f"{s['closing_m3']:.3f}"] for sku,s in stock.items()])
+        if any(row[0] == selected for row in rows):
+            values = {(r[1], r[2]): r[4] for r in rows if r[0] == selected}
             skus = sorted({sku for _, sku in values})
-            positions = range(len(skus))
-            ax.bar([i - .2 for i in positions], [values.get(("B", sku), 0) for sku in skus],
-                   width=.4, label="B", color="#2064d6")
-            ax.bar([i + .2 for i in positions], [values.get(("C", sku), 0) for sku in skus],
-                   width=.4, label="C", color="#21a482")
-            ax.set_xticks(list(positions), skus, rotation=45, ha="right")
-            ax.set_title(f"Прогноз отборов на неделю {latest}")
+            # Не соединяем разные типы SKU кривой по произвольному порядку.
+            # Показываем B и C выбранного товара по расчётным неделям.
+            chosen = self.sku_choice.currentText()
+            periods = sorted({r[0] for r in rows if r[2]==chosen})
+            for mode in ("B","C"):
+                ax.plot(periods,[next(r[4] for r in rows if r[0]==week and r[1]==mode and r[2]==chosen)
+                                 for week in periods],marker="o",ms=4,label=mode)
+            ax.tick_params(axis="x",labelrotation=20)
+            ax.set_xlabel(f"Начало недели · {chosen}")
+            ax.set_title(f"Прогноз отборов на неделю {selected}")
             ax.legend()
+        else:
+            ax.set_title(f"Для недели {selected} прогноз ещё не рассчитан")
         ax.set_ylabel("Ожидаемое число заказов")
         fig.tight_layout()
         self.forecast_chart.draw()
@@ -222,6 +304,9 @@ class WarehouseWindow(QMainWindow):
             return
         fig = self.warehouse_chart.figure
         fig.clear()
+        if self.view.currentIndex():
+            self.draw_space(fig)
+            return
         ax = fig.add_subplot(111)
         nodes = {n["id"]: (n["x"], n["y"]) for n in self.warehouse["nodes"]}
         for edge in self.warehouse["edges"]:
@@ -232,19 +317,55 @@ class WarehouseWindow(QMainWindow):
             for u, v in zip(chosen["path_nodes"], chosen["path_nodes"][1:]):
                 a, b = nodes[u], nodes[v]
                 ax.plot([a[0], b[0]], [a[1], b[1]], color="#f07a34", linewidth=5, alpha=.7, zorder=2)
-            ax.set_title(f"{chosen['order_id']}: {chosen['length_m']:g} м, {chosen['time_s']:g} с")
+            ax.set_title(f"{chosen['order_id']} · выход {chosen.get('port_id', chosen['visit_order'][0])}: {chosen['length_m']:g} м, ход {chosen['time_s']:.1f} с, всего {chosen['total_s']:.1f} с")
+        selected = self.cell_choice.currentText()
+        level = next((c.get("level") for c in self.warehouse["cells"] if c["id"] == selected), None)
         cells = {}
         for cell in self.warehouse["cells"]:
-            cells.setdefault(cell["node_id"], []).append(cell["id"])
+            if cell.get("level") == level:
+                cells.setdefault(cell["node_id"], []).append(cell["id"])
+        if level:
+            ax.set_title(f"Ярус {level}    " + ax.get_title())
         for node, (x, y) in nodes.items():
-            ax.scatter(x, y, s=230, color="#2064d6", edgecolor="white", linewidth=2, zorder=3)
-            label = node + (" / " + ", ".join(cells[node]) if node in cells else "")
-            ax.annotate(label, (x, y), xytext=(7, 9), textcoords="offset points", fontsize=10)
+            ax.scatter(x, y, s=160, color="#bd4c14" if selected in cells.get(node,[]) else "#2064d6", edgecolor="white", linewidth=2, zorder=3)
+            label = node + ("\n" + (selected if selected in cells[node] else cells[node][0]) if node in cells else "")
+            if level and node in cells:
+                label = cells[node][0]
+            ax.annotate(label, (x, y), xytext=(0, 8), textcoords="offset points",
+                        ha="center", va="bottom", fontsize=8, linespacing=.9)
         ax.set_aspect("equal", adjustable="datalim")
         ax.grid(alpha=.15)
         ax.set_xlabel("x, м")
         ax.set_ylabel("y, м")
         fig.tight_layout()
+        self.warehouse_chart.draw()
+
+    def draw_space(self, fig):
+        ax = fig.add_subplot(111, projection="3d", proj_type="ortho")
+        w = self.warehouse
+        b = w["building"]
+        nodes = {n["id"]: (n["x"],n["y"]) for n in w["nodes"]}
+        for edge in w["edges"]:
+            ax.plot(*zip(nodes[edge["u"]],nodes[edge["v"]]),zs=0,color="#b3c5d6",lw=1)
+        for name in ports(w,True)+ports(w):
+            ax.text(*nodes[name],.25,name,color="#12365c",weight="bold")
+        chosen = self.route_choice.currentData()
+        if chosen:
+            ax.plot(*zip(*(nodes[n] for n in chosen["path_nodes"])),zs=0,color="#f07a34",lw=3)
+        for c in w["cells"]:
+            active = c["id"] == self.cell_choice.currentText()
+            color = "#c52b36" if active else "#e68526" if chosen and c["id"] in chosen["cells"] else "#2776aa"
+            ax.plot([c["x"]]*2,[c["y"]]*2,[0,c["z"]],lw=.5,color="#9daec0")
+            ax.scatter(c["x"],c["y"],c["z"],s=65 if active else 14,color=color,marker="s")
+            if active:
+                ax.text(c["x"],c["y"],c["z"]+.22,c["id"],color=color,weight="bold")
+                ax.set_title(f"{c['id']}  /  {c['node_id']}    Ярус {c['level']}    ({c['x']}, {c['y']}, {c['z']}) м"
+                             + f"\n{b['length_m']} × {b['width_m']} × {b['height_m']} м    Проходов {b['aisles']}")
+        ax.set(xlabel="x, м",ylabel="y, м",zlabel="z, м",zticks=sorted({c["z"] for c in w["cells"]}))
+        ax.set_box_aspect((1,1.15,.42))
+        ax.view_init(22,-54)
+        ax.set_position([.03,.06,.94,.85])
+        ax.set_box_aspect((1,1.15,.42),zoom=1.25)
         self.warehouse_chart.draw()
 
     def start_evaluation(self):
@@ -261,28 +382,38 @@ class WarehouseWindow(QMainWindow):
     def show_results(self, result):
         self.result = result
         rows = result["results"]
+        info = result.get("access")
+        self.metrics.setText((f"Отбор 1 коробки {info['sku']} от ближайшего выхода с возвратом   "
+                              f"Tmin {info['min_s']:.1f} с    Tmax {info['max_s']:.1f} с"
+                              "     Seq — по порядку, Random — случайно, Near — по близости") if info else "")
         fill(self.results_table, [
             [r["period"], r["strategy"], f"{r['receiving_s']:.2f}", f"{r['picking_s']:.2f}",
              f"{r['total_s']:.2f}", f"{r['travel_m']:.2f}",
              None if r["MAE"] is None else f"{r['MAE']:.3f}",
              None if r["improvement_percent"] is None else f"{r['improvement_percent']:.2f}",
-             f"{r['runtime_ms']:.3f}"] for r in rows
+             f"{r['runtime_ms']:.3f}", *[f"{r[k]:.1f}" for k in ("horizontal_s","up_s","down_s","handling_s")],r["trips"]] for r in rows
         ])
         fig = self.comparison_chart.figure
         fig.clear()
         ax = fig.add_subplot(111)
-        labels = [f"{r['period']} / {r['strategy']}" for r in rows]
-        ax.bar(labels, [r["total_s"] for r in rows], color=["#64748b" if r["strategy"] == "A" else
-               "#2064d6" if r["strategy"] == "B" else "#21a482" for r in rows])
+        weeks = list(dict.fromkeys(r["period"] for r in rows))
+        modes = list(dict.fromkeys(r["strategy"] for r in rows))
+        for mode in modes:
+            ax.plot(range(len(weeks)),[r["total_s"] for r in rows if r["strategy"]==mode],
+                    marker="o",ms=4,label=mode)
+        ax.set_xticks(range(len(weeks)),weeks)
+        ax.legend(ncol=len(modes),fontsize=8)
+        ax.margins(y=.22)
         ax.set_ylabel("Общее время, с")
         ax.tick_params(axis="x", labelrotation=25)
         fig.tight_layout()
         self.comparison_chart.draw()
         self.route_choice.clear()
         for r in result["routes"]:
-            self.route_choice.addItem(f"{r['period']} / {r['strategy']} / {r['order_id']}", r)
+            self.route_choice.addItem(f"{r['period']} / {r['strategy']} / {r['order_id']} / {r.get('port_id', r['visit_order'][0])}  {r['trip']}/{r['trip_count']}", r)
         self.load_forecasts()
-        self.status.setText(f"Готово: {len(rows) // 3} нед. Файлы: {self.run_dir / 'results.json'} и summary.csv")
+        self.draw_analysis()
+        self.status.setText(f"Готово: {len(result["route_comparison"])} нед. Файлы: {self.run_dir / 'results.json'} и summary.csv")
         self.tabs.setCurrentIndex(3)
 
     def show_error(self, message):
@@ -320,7 +451,7 @@ class WarehouseWindow(QMainWindow):
         else:
             self.external_button.setEnabled(True)
             self.load_data()
-            self.status.setText("Прогноз и размещение готовы. Нажмите «Сравнить A/B/C».")
+            self.status.setText("Прогноз и размещение готовы. Нажмите «Сравнить стратегии».")
 
     def closeEvent(self, event):
         if self.worker and self.worker.isRunning():

@@ -9,6 +9,7 @@ class RouteError(ValueError):
 
 class WarehouseGraph:
     def __init__(self, warehouse: dict):
+        self.warehouse = warehouse
         nodes = warehouse["nodes"]
         self.node_ids = [node["id"] for node in nodes]
         if not self.node_ids or len(set(self.node_ids)) != len(self.node_ids):
@@ -69,6 +70,49 @@ class WarehouseGraph:
     def matrix(self) -> dict:
         return {
             "node_ids": self.node_ids,
+            **({"vertical_s": {c["id"]: vertical(self.warehouse,c)
+                               for c in self.warehouse["cells"]}} if "equipment" in self.warehouse else {}),
             "distance_m": [[None if math.isinf(d) else d for d in row] for row in self.distance],
             "travel_s": [[None if math.isinf(d) else d / self.speed for d in row] for row in self.distance],
         }
+
+
+def ports(w, receiving=False):
+    """Порты операции. Старые схемы с одним портом остаются допустимыми."""
+    key = "receiving" if receiving else "dispatch"
+    return w.get(key + "_nodes", [w[key + "_node"]])
+
+
+def nearest_seconds(graph, nodes, target):
+    values = []
+    for port in nodes:
+        try:
+            values.append(graph.length(port, target) / graph.speed)
+        except RouteError:
+            pass
+    if not values:
+        raise RouteError(f"Нет прохода к доступному порту для {target}")
+    return min(values)
+
+
+def vertical(w, cell):
+    e = w.get("equipment", {})
+    return cell.get("z", 0) * (1/e.get("up_m_s", 1) + 1/e.get("down_m_s", 1))
+
+
+def capacity(w, product):
+    e = w.get("equipment")
+    if not e:
+        return 10**12
+    limit = min(e["capacity_kg"]/product["unit_mass_kg"],
+                e["capacity_m3"]/math.prod(product["unit_size_m"]))
+    return int(limit + 1e-10)
+
+
+def single_trip(w, p, c, seconds, qty, action):
+    limit = capacity(w, p)
+    if not limit:
+        return math.inf
+    trips = math.ceil(qty/limit)
+    return (trips*(2*seconds + vertical(w,c) + w.get("equipment",{}).get("grab_s",0))
+            + qty*p[action]*c["access_factor"])

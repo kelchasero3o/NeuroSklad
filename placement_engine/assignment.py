@@ -4,6 +4,7 @@ import math
 from datetime import date, timedelta
 
 import numpy as np
+from warehouse_eval.graph import capacity, single_trip, ports
 from scipy.optimize import linear_sum_assignment
 
 from .errors import PlacementError
@@ -56,8 +57,8 @@ def build_cost_matrix(
     node_ids = travel_matrix["node_ids"]
     node_index = {node: index for index, node in enumerate(node_ids)}
     times = travel_matrix["travel_s"]
-    receiving_index = node_index[warehouse["receiving_node"]]
-    dispatch_index = node_index[warehouse["dispatch_node"]]
+    receiving_indices = [node_index[n] for n in ports(warehouse,True)]
+    dispatch_indices = [node_index[n] for n in ports(warehouse)]
     costs = np.full((len(product_list), len(cells)), np.inf, dtype=float)
 
     for row, product in enumerate(product_list):
@@ -65,18 +66,15 @@ def build_cost_matrix(
             if not placement_pair_is_feasible(product, cell):
                 continue
             cell_index = node_index[cell["node_id"]]
-            dispatch_time = times[dispatch_index][cell_index]
-            receiving_time = times[receiving_index][cell_index]
-            if dispatch_time is None or receiving_time is None:
+            picking = [times[i][cell_index] for i in dispatch_indices if times[i][cell_index] is not None]
+            receiving = [times[i][cell_index] for i in receiving_indices if times[i][cell_index] is not None]
+            if not picking or not receiving:
                 continue
-            pick_trip = (
-                2 * dispatch_time
-                + pick_qty[product["sku"]] * product["pick_s"] * cell["access_factor"]
-            )
-            receiving_trip = (
-                2 * receiving_time
-                + put_qty[product["sku"]] * product["put_s"] * cell["access_factor"]
-            )
+            dispatch_time, receiving_time = min(picking), min(receiving)
+            if not capacity(warehouse,product):
+                continue
+            pick_trip = single_trip(warehouse,product,cell,dispatch_time,pick_qty[product["sku"]],"pick_s")
+            receiving_trip = single_trip(warehouse,product,cell,receiving_time,put_qty[product["sku"]],"put_s")
             costs[row, column] = (
                 demand[product["sku"]] * pick_trip
                 + receipt_count[product["sku"]] * receiving_trip
@@ -107,3 +105,37 @@ def optimize_assignment(costs: np.ndarray, skus: list[str], cell_ids: list[str])
         for row, column in sorted(zip(rows.tolist(), columns.tolist()))
     ]
     return {"assignments": assignments}, float(sum(costs[row, column] for row, column in zip(rows, columns)))
+
+
+def alternatives(w, products, history, forecast, start, matrix):
+    """Три контрольных правила с проверкой возможности достроить назначение."""
+    costs, skus, cells = build_cost_matrix(w,products,history,forecast,history,start,matrix)
+    rng = np.random.default_rng(42)
+    demand = _forecast_by_sku(forecast,skus,start)
+    qty = mean_pick_quantities(history["orders"], skus, start)
+    ranks = sorted(range(len(skus)), key=lambda i:-demand[skus[i]]*qty[skus[i]]
+                   *np.prod(products["products"][i]["unit_size_m"]))
+    result = {}
+    for mode in ("Random","Seq","Near"):
+        free = list(range(len(cells)))
+        if mode == "Random":
+            rng.shuffle(free)
+        order = ranks if mode=="Near" else list(range(len(skus)))
+        assigned = []
+        for pos,i in enumerate(order):
+            options = sorted(free,key=lambda j:costs[i,j]) if mode=="Near" else free[:]
+            for j in options:
+                if not np.isfinite(costs[i,j]):
+                    continue
+                rest = [k for k in free if k!=j]
+                try:
+                    linear_sum_assignment(costs[np.ix_(order[pos+1:],rest)])
+                except ValueError:
+                    continue
+                free.remove(j)
+                assigned.append(dict(sku=skus[i],cell_id=cells[j]))
+                break
+            else:
+                raise PlacementError("Нет допустимого полного назначения")
+        result[mode] = dict(assignments=assigned)
+    return result
